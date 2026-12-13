@@ -1,7 +1,8 @@
 <template>
-  <div>
-    <h1 class="text-3xl font-bold text-center mt-16 text-slate-900">
-      ChopAm
-    </h1>
+  <div class="min-h-screen bg-white text-slate-900 antialiased">
+    <AppNavbar />
+    <main class="px-6 pt-28">
+      <NuxtPage />
+    </main>
   </div>
 </template>
