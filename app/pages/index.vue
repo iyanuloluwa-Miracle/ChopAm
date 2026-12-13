@@ -16,6 +16,18 @@
       </h2>
     </section>
 
+    <section id="faq" class="scroll-mt-28">
+      <h2 class="text-3xl font-bold text-brand">
+        FAQ
+      </h2>
+    </section>
+
+    <section id="contact" class="scroll-mt-28">
+      <h2 class="text-3xl font-bold text-brand">
+        Contact us
+      </h2>
+    </section>
+
     <section id="join-waitlist" class="scroll-mt-28">
       <h2 class="text-3xl font-bold text-brand">
         Join waitlist

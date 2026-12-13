@@ -6,14 +6,15 @@
     >
       <NuxtLink
         to="/"
-        class="flex size-10 shrink-0 items-center justify-center rounded-full"
+        class="flex shrink-0 items-center gap-1.5 rounded-full py-1 pl-1 pr-2.5"
         aria-label="ChopAm home"
       >
         <img
           src="/chopam-logo.png"
           alt=""
-          class="size-8 object-contain"
+          class="block size-8 object-contain"
         >
+        <span class="mt-0.5 text-sm leading-none font-bold text-black">ChopAm</span>
       </NuxtLink>
 
       <div class="flex items-center gap-0.5 pr-1">
@@ -37,6 +38,8 @@
 const links = [
   { to: '/#how-it-works', label: 'How it works' },
   { to: '/#features', label: 'Features' },
+  { to: '/#faq', label: 'FAQ' },
+  { to: '/#contact', label: 'Contact us' },
   { to: '/#join-waitlist', label: 'Join waitlist', cta: true },
 ]
 </script>
