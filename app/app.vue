@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-white text-slate-900 antialiased">
+  <div class="min-h-screen bg-white font-sans text-brand antialiased">
     <AppNavbar />
     <main class="px-6 pt-28">
       <NuxtPage />

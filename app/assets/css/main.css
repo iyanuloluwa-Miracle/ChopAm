@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #ffa600;
+}
+
 html {
   scroll-behavior: smooth;
 }
