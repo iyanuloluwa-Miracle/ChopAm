@@ -1,21 +1,21 @@
 <template>
   <section
-    class="relative isolate overflow-hidden bg-white"
+    class="relative isolate overflow-x-clip bg-white"
     @mousemove="onParallax"
     @mouseleave="resetParallax"
   >
-    <div class="relative mx-auto flex max-w-[1200px] flex-col justify-center px-5 pb-16 pt-2 sm:px-6 sm:pb-20 lg:min-h-[calc(100vh-7rem)] lg:pb-24 lg:pt-4">
-      <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 xl:gap-14">
+    <div class="relative mx-auto flex max-w-[1200px] flex-col justify-center px-5 pb-10 pt-2 sm:px-6 sm:pb-12 lg:h-[calc(100svh-5.5rem)] lg:max-h-[calc(100svh-5.5rem)] lg:pb-6 lg:pt-2">
+      <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-8 xl:gap-12">
         <!-- Left copy -->
         <div class="relative z-10 mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
           <h1
-            class="hero-rise font-display text-[clamp(2.375rem,6vw,4.5rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-ink"
+            class="hero-rise font-display text-[clamp(2.25rem,5.2vw,3.75rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-ink"
           >
             <span class="block">Wetin I Go</span>
             <span class="mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 lg:justify-start">
               <span class="hero-chop-pill relative inline-flex -rotate-[8deg]">
                 <span
-                  class="relative inline-flex items-center justify-center rounded-full bg-gradient-to-br from-[#ffb21a] via-brand to-[#e07a00] px-5 py-1.5 text-[clamp(2.1rem,5.5vw,4.2rem)] leading-none text-white shadow-[0_10px_24px_rgba(255,166,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] sm:px-7 md:px-8"
+                  class="relative inline-flex items-center justify-center rounded-full bg-gradient-to-br from-[#ffb21a] via-brand to-[#e07a00] px-5 py-1.5 text-[clamp(2rem,5vw,3.5rem)] leading-none text-white shadow-[0_10px_24px_rgba(255,166,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] sm:px-7 md:px-8"
                 >
                   Chop
                 </span>
@@ -37,17 +37,17 @@
           </h1>
 
           <p
-            class="hero-rise-delay-1 mx-auto mt-5 max-w-[480px] text-[clamp(1rem,2.2vw,1.25rem)] leading-relaxed text-muted lg:mx-0"
+            class="hero-rise-delay-1 mx-auto mt-4 max-w-[480px] text-[clamp(0.95rem,2vw,1.125rem)] leading-relaxed text-muted lg:mx-0"
           >
             Tell us your budget and how many people dey chop.
             We go help you plan your meals for the week and
             make your market list.
           </p>
 
-          <div class="hero-rise-delay-2 mt-7 sm:mt-8">
+          <div class="hero-rise-delay-2 mt-5 sm:mt-6">
             <a
               href="#join-waitlist"
-              class="hero-cta group inline-flex h-[56px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-8 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] sm:h-[60px] sm:px-10 sm:text-lg"
+              class="hero-cta group inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-8 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] sm:h-[56px] sm:px-10 sm:text-lg"
             >
               Join the waitlist
               <span class="hero-cta-arrow inline-block transition-transform duration-300" aria-hidden="true">→</span>
@@ -58,12 +58,12 @@
           </div>
         </div>
 
-        <!-- Right visual -->
-        <div class="relative mx-auto w-full max-w-[540px] lg:mx-0 lg:max-w-none">
-          <div class="relative mx-auto aspect-[1/1.05] w-full">
+        <!-- Right visual — height-capped so the hero stays on one screen -->
+        <div class="relative mx-auto w-full max-w-[480px] lg:mx-0 lg:flex lg:h-full lg:max-h-full lg:max-w-none lg:items-center">
+          <div class="relative mx-auto h-[min(30rem,62svh)] w-full sm:h-[min(32rem,64svh)] lg:h-[min(36rem,calc(100svh-7rem))] lg:max-h-full">
             <!-- Orange stage -->
             <div
-              class="absolute top-[18%] right-0 h-[74%] w-[84%] overflow-hidden rounded-[2.4rem] sm:rounded-[3.2rem] lg:rounded-[64px]"
+              class="absolute top-[16%] right-0 h-[76%] w-[86%] overflow-hidden rounded-[2.4rem] sm:rounded-[3.2rem] lg:rounded-[64px]"
               aria-hidden="true"
             >
               <div class="absolute inset-0 bg-gradient-to-br from-[#ffc14d] via-brand to-[#e07a00]" />
@@ -80,12 +80,12 @@
               aria-hidden="true"
             />
 
-            <!-- Person cutout — larger, popping out of stage, kept within column -->
-            <div class="hero-person-in absolute inset-x-0 top-[-2%] bottom-0 z-[5]">
+            <!-- Person cutout — full figure fits inside the height cap -->
+            <div class="hero-person-in absolute inset-0 z-[5]">
               <img
                 src="/hero/chopam-hero-woman.png"
                 alt="Cheerful Nigerian woman holding a plate of jollof rice, plantain and grilled chicken"
-                class="pointer-events-none mx-auto h-full w-full origin-bottom scale-[1.12] object-contain object-bottom drop-shadow-[0_30px_45px_rgba(120,60,0,0.3)] sm:scale-[1.15]"
+                class="pointer-events-none mx-auto h-full w-full origin-bottom scale-[1.06] object-contain object-bottom drop-shadow-[0_30px_45px_rgba(120,60,0,0.3)] sm:scale-[1.08]"
                 width="864"
                 height="1152"
                 fetchpriority="high"
