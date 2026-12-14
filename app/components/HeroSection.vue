@@ -1,129 +1,189 @@
 <template>
-  <section class="relative isolate overflow-hidden bg-white">
-    <!-- Soft brand atmosphere (from Figma glow treatment) -->
-    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="absolute -left-40 -top-24 size-[28rem] rounded-full bg-brand/15 blur-3xl" />
-      <div class="absolute -right-20 top-10 size-[32rem] rounded-full bg-brand/20 blur-3xl" />
-    </div>
-
-    <div class="relative mx-auto max-w-6xl px-6 pb-16 pt-4 sm:pb-20 lg:pb-24">
-      <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-8 xl:gap-12">
+  <section
+    class="relative isolate overflow-hidden bg-white"
+    @mousemove="onParallax"
+    @mouseleave="resetParallax"
+  >
+    <div class="relative mx-auto flex max-w-[1200px] flex-col justify-center px-5 pb-16 pt-2 sm:px-6 sm:pb-20 lg:min-h-[calc(100vh-7rem)] lg:pb-24 lg:pt-4">
+      <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 xl:gap-14">
         <!-- Left copy -->
-        <div class="relative z-10 max-w-xl">
-          <h1 class="text-[40px] leading-[1.05] font-bold tracking-tight text-[#2d2d2d] sm:text-[48px] md:text-[56px] xl:text-[61px]">
-            <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span>Wetin</span>
-              <span class="inline-flex -rotate-[11deg]">
+        <div class="relative z-10 mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
+          <h1
+            class="hero-rise font-display text-[clamp(2.375rem,6vw,4.5rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-ink"
+          >
+            <span class="block">Wetin I Go</span>
+            <span class="mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 lg:justify-start">
+              <span class="hero-chop-pill relative inline-flex -rotate-[8deg]">
                 <span
-                  class="inline-flex items-center justify-center rounded-[54px] bg-gradient-to-br from-brand to-[#d58000] px-5 py-1.5 text-[36px] leading-none text-white sm:px-7 sm:text-[44px] md:px-9 md:text-[52px] xl:text-[58px]"
+                  class="relative inline-flex items-center justify-center rounded-full bg-gradient-to-br from-[#ffb21a] via-brand to-[#e07a00] px-5 py-1.5 text-[clamp(2.1rem,5.5vw,4.2rem)] leading-none text-white shadow-[0_10px_24px_rgba(255,166,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] sm:px-7 md:px-8"
                 >
                   Chop
                 </span>
+                <span class="pointer-events-none absolute -top-2 -right-1 text-brand" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <path d="M8 20c4-2 8-8 10-14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M16 18c3-1 6-4 8-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M6 12c2-3 3-6 3-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span class="pointer-events-none absolute -bottom-1 -left-2 text-brand/80" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M3 9c3 1 7 2 12 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </span>
               </span>
+              <span>This Week?</span>
             </span>
-            <span class="mt-1 block sm:mt-0">for Your Mood</span>
           </h1>
 
-          <p class="mt-5 max-w-lg text-base leading-relaxed text-[#666] sm:mt-6 sm:text-lg md:text-[22px] md:leading-snug">
-            Tell ChopAm what you dey feel, and we go point you to the right plate — from jollof to street snacks.
+          <p
+            class="hero-rise-delay-1 mx-auto mt-5 max-w-[480px] text-[clamp(1rem,2.2vw,1.25rem)] leading-relaxed text-muted lg:mx-0"
+          >
+            Tell us your budget and how many people dey chop.
+            We go help you plan your meals for the week and
+            make your market list.
           </p>
 
-          <div class="mt-7 sm:mt-9">
+          <div class="hero-rise-delay-2 mt-7 sm:mt-8">
             <a
               href="#join-waitlist"
-              class="inline-flex items-center justify-center rounded-full bg-brand px-8 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#e69500] sm:px-10 sm:py-4 sm:text-lg"
+              class="hero-cta group inline-flex h-[56px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-8 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] sm:h-[60px] sm:px-10 sm:text-lg"
             >
-              Join waitlist
+              Join the waitlist
+              <span class="hero-cta-arrow inline-block transition-transform duration-300" aria-hidden="true">→</span>
             </a>
+            <p class="hero-rise-delay-3 mt-3 text-sm font-medium text-muted/90">
+              Be among the first to try ChopAm.
+            </p>
           </div>
         </div>
 
         <!-- Right visual -->
-        <div class="relative mx-auto w-full max-w-[560px] lg:mx-0 lg:max-w-none">
-          <div class="relative mx-auto aspect-[1.05/1] w-full max-w-[520px] sm:max-w-[560px]">
+        <div class="relative mx-auto w-full max-w-[540px] lg:mx-0 lg:max-w-none">
+          <div class="relative mx-auto aspect-[1/1.05] w-full">
             <!-- Orange stage -->
             <div
-              class="absolute top-[17%] right-0 h-[80%] w-[82%] overflow-hidden rounded-[2.5rem] bg-brand sm:rounded-[3.5rem] lg:rounded-[67px]"
+              class="absolute top-[18%] right-0 h-[74%] w-[84%] overflow-hidden rounded-[2.4rem] sm:rounded-[3.2rem] lg:rounded-[64px]"
+              aria-hidden="true"
+            >
+              <div class="absolute inset-0 bg-gradient-to-br from-[#ffc14d] via-brand to-[#e07a00]" />
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_35%_30%,rgba(255,255,255,0.38),transparent_55%)]" />
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_75%,rgba(255,140,0,0.35),transparent_50%)]" />
+              <span class="absolute top-6 left-6 text-3xl opacity-25 select-none">🍚</span>
+              <span class="absolute right-8 bottom-10 text-3xl opacity-20 select-none">🌶️</span>
+              <span class="absolute bottom-16 left-10 text-2xl opacity-15 select-none">🍌</span>
+            </div>
+
+            <!-- Soft glow behind person -->
+            <div
+              class="pointer-events-none absolute top-[20%] right-[8%] h-[58%] w-[70%] rounded-full bg-white/40 blur-3xl"
               aria-hidden="true"
             />
 
-            <!-- Person image (mirrored to match Figma orientation) -->
-            <div class="absolute top-0 right-0 h-[95%] w-[88%]">
+            <!-- Person cutout — larger, popping out of stage, kept within column -->
+            <div class="hero-person-in absolute inset-x-0 top-[-2%] bottom-0 z-[5]">
               <img
-                src="/hero/hero-person.png"
-                alt="Person holding a pizza slice"
-                class="pointer-events-none h-full w-full scale-x-[-1] object-contain object-right-top"
-                width="587"
-                height="585"
+                src="/hero/chopam-hero-woman.png"
+                alt="Cheerful Nigerian woman holding a plate of jollof rice, plantain and grilled chicken"
+                class="pointer-events-none mx-auto h-full w-full origin-bottom scale-[1.12] object-contain object-bottom drop-shadow-[0_30px_45px_rgba(120,60,0,0.3)] sm:scale-[1.15]"
+                width="864"
+                height="1152"
+                fetchpriority="high"
               >
             </div>
 
-            <!-- Delivery badge -->
-            <div
-              class="hero-float-a absolute top-[22%] left-0 z-10 flex items-center gap-3 rounded-[14px] bg-white px-4 py-2.5 shadow-[0_2px_4px_rgba(0,0,0,0.08)] sm:gap-4 sm:px-5 sm:py-3"
-            >
-              <img
-                src="/hero/icon-rocket.png"
-                alt=""
-                class="size-9 object-contain mix-blend-screen sm:size-11"
-                width="49"
-                height="49"
+            <!-- Decorative floating elements -->
+            <div class="pointer-events-none absolute inset-0 z-[6]" aria-hidden="true">
+              <span
+                class="hero-deco-in hero-deco-float absolute top-[8%] right-[10%] hidden text-3xl sm:block"
+                :style="decoVars(1, 0.5)"
+              >🌶️</span>
+              <span
+                class="hero-deco-in hero-twinkle absolute top-[4%] right-[32%] text-xl sm:text-2xl"
+                style="animation-delay: 0.62s"
+              >✨</span>
+              <span
+                class="hero-deco-in hero-deco-float-slow absolute top-[16%] right-[2%] hidden text-2xl md:block"
+                :style="decoVars(-0.8, 0.72)"
+              >🤩</span>
+              <span
+                class="hero-deco-in hero-deco-float absolute bottom-[16%] left-[2%] text-2xl sm:text-3xl"
+                :style="decoVars(0.7, 0.8)"
+              >🍌</span>
+              <span
+                class="hero-deco-in hero-twinkle absolute top-[36%] left-[4%] hidden text-lg sm:block"
+                style="animation-delay: 0.9s"
+              >🔥</span>
+              <span
+                class="hero-deco-in hero-deco-float-slow absolute top-[46%] right-[2%] hidden text-xl lg:block"
+                :style="decoVars(-1, 1)"
+              >😋</span>
+
+              <svg
+                class="absolute bottom-[26%] left-[14%] hidden h-16 w-16 text-brand/70 sm:block"
+                viewBox="0 0 64 64"
+                fill="none"
               >
-              <div class="leading-tight">
-                <p class="text-sm font-bold text-[#404040] sm:text-lg">
-                  Smart pick
+                <path d="M8 40c10-2 22-14 28-28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M34 18l6-2-2 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 48c6 0 12-2 18-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4" />
+              </svg>
+              <svg
+                class="absolute top-[26%] right-[4%] hidden h-10 w-10 text-[#ff6b35]/80 md:block"
+                viewBox="0 0 40 40"
+                fill="currentColor"
+              >
+                <path d="M20 2l2.4 7.4H30l-6 4.4 2.3 7.2L20 16.6l-6.3 4.4 2.3-7.2-6-4.4h7.6L20 2z" />
+              </svg>
+            </div>
+
+            <!-- Top-left: Today's Pick -->
+            <div
+              class="hero-card-in-a hero-float-a absolute top-[16%] left-0 z-20 flex max-w-[210px] items-center gap-3 rounded-[20px] border border-black/5 bg-white/95 px-3.5 py-3 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:max-w-none sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5"
+            >
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#fff1d6] text-xl sm:size-12 sm:text-2xl">
+                😋
+              </span>
+              <div class="min-w-0 text-left leading-tight">
+                <p class="text-sm font-extrabold text-ink sm:text-[15px]">
+                  Today's Pick
                 </p>
-                <p class="text-sm font-medium text-[#666] sm:text-base">
-                  in minutes
+                <p class="mt-0.5 truncate text-xs font-medium text-muted sm:text-sm">
+                  Party Jollof & Dodo
                 </p>
               </div>
             </div>
 
-            <!-- Social proof badge -->
+            <!-- Bottom-left: Weekly Budget -->
             <div
-              class="hero-float-b absolute bottom-[6%] left-0 z-10 flex items-center gap-3 rounded-[14px] bg-white px-3.5 py-2.5 shadow-[0_2px_4px_rgba(0,0,0,0.08)] sm:gap-4 sm:px-5 sm:py-3"
+              class="hero-card-in-b hero-float-b absolute bottom-[4%] left-0 z-20 flex max-w-[220px] items-center gap-3 rounded-[20px] border border-black/5 bg-white/95 px-3.5 py-3 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:max-w-none sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5"
             >
-              <img
-                src="/hero/avatar-chef.png"
-                alt=""
-                class="size-11 rounded-full border border-[#2d2d2d] object-cover sm:size-14"
-                width="58"
-                height="58"
-              >
-              <div>
-                <p class="text-base font-bold text-[#404040] sm:text-xl">
-                  Chef Ada
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#e8f8ef] text-xl sm:size-12 sm:text-2xl">
+                💰
+              </span>
+              <div class="min-w-0 text-left leading-tight">
+                <p class="text-sm font-extrabold text-ink sm:text-[15px]">
+                  Weekly Budget
                 </p>
-                <div class="mt-0.5 flex items-center gap-3 sm:gap-4">
-                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-[#666] sm:text-base">
-                    <img src="/hero/icon-star.png" alt="" class="size-4 mix-blend-screen sm:size-5" width="21" height="21">
-                    4.9
-                  </span>
-                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-[#666] sm:text-base">
-                    <img src="/hero/icon-heart.svg" alt="" class="size-3.5 sm:size-4" width="16" height="16">
-                    2k likes
-                  </span>
-                </div>
+                <p class="mt-0.5 truncate text-xs font-medium text-muted sm:text-sm">
+                  ₦20,000 · Example
+                </p>
               </div>
             </div>
 
-            <!-- Location badge -->
+            <!-- Bottom-right: Market List -->
             <div
-              class="hero-float-c absolute right-0 bottom-[12%] z-10 flex items-center gap-3 rounded-[14px] bg-white px-4 py-2.5 shadow-[0_2px_4px_rgba(0,0,0,0.08)] sm:gap-4 sm:px-5 sm:py-3"
+              class="hero-card-in-c hero-float-c absolute right-1 bottom-[12%] z-20 flex max-w-[220px] items-center gap-3 rounded-[20px] border border-black/5 bg-white/95 px-3.5 py-3 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:right-0 sm:max-w-none sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5"
             >
-              <img
-                src="/hero/icon-location.png"
-                alt=""
-                class="size-9 object-contain mix-blend-screen sm:size-11"
-                width="49"
-                height="49"
-              >
-              <div class="leading-tight">
-                <p class="text-sm font-bold text-[#404040] sm:text-lg">
-                  Near you
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#ffe8d6] text-xl sm:size-12 sm:text-2xl">
+                🛒
+              </span>
+              <div class="min-w-0 text-left leading-tight">
+                <p class="text-sm font-extrabold text-ink sm:text-[15px]">
+                  Market List
                 </p>
-                <p class="text-sm font-medium text-[#666] sm:text-base">
-                  wherever you dey
+                <p class="mt-0.5 truncate text-xs font-medium text-muted sm:text-sm">
+                  Rice, pepper & plantain
                 </p>
               </div>
             </div>
@@ -133,3 +193,31 @@
     </div>
   </section>
 </template>
+
+<script setup lang="ts">
+const parallax = ref({ x: 0, y: 0 })
+
+function onParallax(event: MouseEvent) {
+  if (import.meta.server) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (window.innerWidth < 1024) return
+
+  const target = event.currentTarget as HTMLElement
+  const rect = target.getBoundingClientRect()
+  const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2
+  const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2
+  parallax.value = { x: nx * 6, y: ny * 4 }
+}
+
+function resetParallax() {
+  parallax.value = { x: 0, y: 0 }
+}
+
+function decoVars(factor: number, delay: number) {
+  return {
+    '--px': `${parallax.value.x * factor}px`,
+    '--py': `${parallax.value.y * factor * 0.8}px`,
+    animationDelay: `${delay}s`,
+  }
+}
+</script>

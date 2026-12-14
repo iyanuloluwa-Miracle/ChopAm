@@ -1,40 +1,198 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Ubuntu", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Ubuntu", ui-sans-serif, system-ui, sans-serif;
   --color-brand: #ffa600;
+  --color-brand-deep: #e69500;
+  --color-brand-rich: #ff8c00;
+  --color-ink: #1f1f1f;
+  --color-muted: #5c5c5c;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-@keyframes hero-float {
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-chop-in {
+  from {
+    opacity: 0;
+    transform: rotate(-18deg) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+@keyframes hero-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-float-y {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-10px);
   }
 }
 
+@keyframes hero-float-rotate {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(8deg);
+  }
+}
+
+@keyframes hero-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes hero-cta-arrow {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(3px);
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-rise-delay-1 {
+  animation: hero-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-rise-delay-2 {
+  animation: hero-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.hero-rise-delay-3 {
+  animation: hero-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+.hero-chop-pill {
+  animation: hero-chop-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.hero-person-in {
+  animation: hero-scale-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-card-in-a {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.hero-card-in-b {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
+}
+
+.hero-card-in-c {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+}
+
+.hero-deco-in {
+  animation: hero-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .hero-float-a {
-  animation: hero-float 4.5s ease-in-out infinite;
+  animation: hero-float-y 4.6s ease-in-out infinite;
 }
 
 .hero-float-b {
-  animation: hero-float 5.2s ease-in-out 0.4s infinite;
+  animation: hero-float-y 5.4s ease-in-out 0.35s infinite;
 }
 
 .hero-float-c {
-  animation: hero-float 4.8s ease-in-out 0.8s infinite;
+  animation: hero-float-y 5s ease-in-out 0.7s infinite;
+}
+
+.hero-deco-float {
+  --px: 0px;
+  --py: 0px;
+  animation: hero-float-rotate 5.8s ease-in-out infinite;
+  translate: var(--px) var(--py);
+}
+
+.hero-deco-float-slow {
+  --px: 0px;
+  --py: 0px;
+  animation: hero-float-y 6.4s ease-in-out 0.5s infinite;
+  translate: var(--px) var(--py);
+}
+
+.hero-twinkle {
+  animation: hero-twinkle 2.8s ease-in-out infinite;
+}
+
+.hero-cta:hover .hero-cta-arrow {
+  animation: hero-cta-arrow 0.45s ease forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-rise-delay-1,
+  .hero-rise-delay-2,
+  .hero-rise-delay-3,
+  .hero-chop-pill,
+  .hero-person-in,
+  .hero-card-in-a,
+  .hero-card-in-b,
+  .hero-card-in-c,
+  .hero-deco-in,
   .hero-float-a,
   .hero-float-b,
-  .hero-float-c {
+  .hero-float-c,
+  .hero-deco-float,
+  .hero-deco-float-slow,
+  .hero-twinkle,
+  .hero-cta:hover .hero-cta-arrow {
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
