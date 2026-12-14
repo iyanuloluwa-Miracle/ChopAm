@@ -1,95 +1,135 @@
 <template>
-  <section class="relative isolate overflow-x-hidden bg-white">
-    <div
-      class="relative mx-auto flex max-w-5xl items-center justify-center px-4 py-10 sm:py-16 md:min-h-[calc(100vh-5rem)] md:py-24"
-    >
-      <!-- Desktop / tablet: up to 6 edge emojis -->
-      <div class="pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true">
-        <span
-          v-for="item in desktopEmojis"
-          :key="`${item.emoji}-${item.top}-${item.left ?? item.right}`"
-          class="hero-emoji absolute select-none"
-          :class="item.float"
-          :style="emojiStyle(item)"
-        >
-          {{ item.emoji }}
-        </span>
-      </div>
+  <section class="relative isolate overflow-hidden bg-white">
+    <!-- Soft brand atmosphere (from Figma glow treatment) -->
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute -left-40 -top-24 size-[28rem] rounded-full bg-brand/15 blur-3xl" />
+      <div class="absolute -right-20 top-10 size-[32rem] rounded-full bg-brand/20 blur-3xl" />
+    </div>
 
-      <!-- Mobile: 3–4 edge emojis -->
-      <div class="pointer-events-none absolute inset-0 md:hidden" aria-hidden="true">
-        <span
-          v-for="item in mobileEmojis"
-          :key="`m-${item.emoji}-${item.top}`"
-          class="hero-emoji absolute select-none"
-          :class="item.float"
-          :style="emojiStyle(item)"
-        >
-          {{ item.emoji }}
-        </span>
-      </div>
+    <div class="relative mx-auto max-w-6xl px-6 pb-16 pt-4 sm:pb-20 lg:pb-24">
+      <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-8 xl:gap-12">
+        <!-- Left copy -->
+        <div class="relative z-10 max-w-xl">
+          <h1 class="text-[40px] leading-[1.05] font-bold tracking-tight text-[#2d2d2d] sm:text-[48px] md:text-[56px] xl:text-[61px]">
+            <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>Wetin</span>
+              <span class="inline-flex -rotate-[11deg]">
+                <span
+                  class="inline-flex items-center justify-center rounded-[54px] bg-gradient-to-br from-brand to-[#d58000] px-5 py-1.5 text-[36px] leading-none text-white sm:px-7 sm:text-[44px] md:px-9 md:text-[52px] xl:text-[58px]"
+                >
+                  Chop
+                </span>
+              </span>
+            </span>
+            <span class="mt-1 block sm:mt-0">for Your Mood</span>
+          </h1>
 
-      <div class="hero-copy relative z-10 mx-auto max-w-3xl px-2 text-center sm:px-6">
-        <h1
-          class="text-[34px] leading-[1.08] font-bold tracking-tight text-black sm:text-[44px] md:text-[52px] xl:text-[64px]"
-        >
-          <span class="block">Wetin I Go</span>
-          <span class="block text-brand">Chop?</span>
-        </h1>
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-[#666] sm:mt-6 sm:text-lg md:text-[22px] md:leading-snug">
+            Tell ChopAm what you dey feel, and we go point you to the right plate — from jollof to street snacks.
+          </p>
 
-        <p class="mx-auto mt-5 max-w-md text-sm leading-relaxed text-black/65 sm:mt-6 sm:text-base md:text-lg">
-          Tell ChopAm what you dey feel, and we go point you to the right plate.
-        </p>
+          <div class="mt-7 sm:mt-9">
+            <a
+              href="#join-waitlist"
+              class="inline-flex items-center justify-center rounded-full bg-brand px-8 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#e69500] sm:px-10 sm:py-4 sm:text-lg"
+            >
+              Join waitlist
+            </a>
+          </div>
+        </div>
 
-        <div class="mt-6 flex justify-center sm:mt-8">
-          <a
-            href="#join-waitlist"
-            class="inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#e69500]"
-          >
-            Join waitlist
-          </a>
+        <!-- Right visual -->
+        <div class="relative mx-auto w-full max-w-[560px] lg:mx-0 lg:max-w-none">
+          <div class="relative mx-auto aspect-[1.05/1] w-full max-w-[520px] sm:max-w-[560px]">
+            <!-- Orange stage -->
+            <div
+              class="absolute top-[17%] right-0 h-[80%] w-[82%] overflow-hidden rounded-[2.5rem] bg-brand sm:rounded-[3.5rem] lg:rounded-[67px]"
+              aria-hidden="true"
+            />
+
+            <!-- Person image (mirrored to match Figma orientation) -->
+            <div class="absolute top-0 right-0 h-[95%] w-[88%]">
+              <img
+                src="/hero/hero-person.png"
+                alt="Person holding a pizza slice"
+                class="pointer-events-none h-full w-full scale-x-[-1] object-contain object-right-top"
+                width="587"
+                height="585"
+              >
+            </div>
+
+            <!-- Delivery badge -->
+            <div
+              class="hero-float-a absolute top-[22%] left-0 z-10 flex items-center gap-3 rounded-[14px] bg-white px-4 py-2.5 shadow-[0_2px_4px_rgba(0,0,0,0.08)] sm:gap-4 sm:px-5 sm:py-3"
+            >
+              <img
+                src="/hero/icon-rocket.png"
+                alt=""
+                class="size-9 object-contain mix-blend-screen sm:size-11"
+                width="49"
+                height="49"
+              >
+              <div class="leading-tight">
+                <p class="text-sm font-bold text-[#404040] sm:text-lg">
+                  Smart pick
+                </p>
+                <p class="text-sm font-medium text-[#666] sm:text-base">
+                  in minutes
+                </p>
+              </div>
+            </div>
+
+            <!-- Social proof badge -->
+            <div
+              class="hero-float-b absolute bottom-[6%] left-0 z-10 flex items-center gap-3 rounded-[14px] bg-white px-3.5 py-2.5 shadow-[0_2px_4px_rgba(0,0,0,0.08)] sm:gap-4 sm:px-5 sm:py-3"
+            >
+              <img
+                src="/hero/avatar-chef.png"
+                alt=""
+                class="size-11 rounded-full border border-[#2d2d2d] object-cover sm:size-14"
+                width="58"
+                height="58"
+              >
+              <div>
+                <p class="text-base font-bold text-[#404040] sm:text-xl">
+                  Chef Ada
+                </p>
+                <div class="mt-0.5 flex items-center gap-3 sm:gap-4">
+                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-[#666] sm:text-base">
+                    <img src="/hero/icon-star.png" alt="" class="size-4 mix-blend-screen sm:size-5" width="21" height="21">
+                    4.9
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-sm font-medium text-[#666] sm:text-base">
+                    <img src="/hero/icon-heart.svg" alt="" class="size-3.5 sm:size-4" width="16" height="16">
+                    2k likes
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Location badge -->
+            <div
+              class="hero-float-c absolute right-0 bottom-[12%] z-10 flex items-center gap-3 rounded-[14px] bg-white px-4 py-2.5 shadow-[0_2px_4px_rgba(0,0,0,0.08)] sm:gap-4 sm:px-5 sm:py-3"
+            >
+              <img
+                src="/hero/icon-location.png"
+                alt=""
+                class="size-9 object-contain mix-blend-screen sm:size-11"
+                width="49"
+                height="49"
+              >
+              <div class="leading-tight">
+                <p class="text-sm font-bold text-[#404040] sm:text-lg">
+                  Near you
+                </p>
+                <p class="text-sm font-medium text-[#666] sm:text-base">
+                  wherever you dey
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 </template>
-
-<script setup lang="ts">
-type HeroEmoji = {
-  emoji: string
-  size: string
-  rotate: number
-  float: 'hero-float-a' | 'hero-float-b' | 'hero-float-c'
-  top?: string
-  left?: string
-  right?: string
-  bottom?: string
-}
-
-const desktopEmojis: HeroEmoji[] = [
-  { emoji: '🍚', size: '2.75rem', rotate: -12, top: '12%', left: '4%', float: 'hero-float-a' },
-  { emoji: '🌶️', size: '2.1rem', rotate: 16, top: '18%', right: '6%', float: 'hero-float-b' },
-  { emoji: '🤔', size: '2.4rem', rotate: -8, top: '48%', left: '3%', float: 'hero-float-c' },
-  { emoji: '⏱️', size: '2.2rem', rotate: 10, top: '46%', right: '4%', float: 'hero-float-a' },
-  { emoji: '🛒', size: '2.5rem', rotate: -14, bottom: '14%', left: '10%', float: 'hero-float-b' },
-  { emoji: '✨', size: '2rem', rotate: 8, bottom: '16%', right: '11%', float: 'hero-float-c' },
-]
-
-const mobileEmojis: HeroEmoji[] = [
-  { emoji: '🍚', size: '1.85rem', rotate: -10, top: '4%', left: '4%', float: 'hero-float-a' },
-  { emoji: '🌶️', size: '1.6rem', rotate: 12, top: '6%', right: '5%', float: 'hero-float-b' },
-  { emoji: '🤔', size: '1.7rem', rotate: -8, bottom: '8%', left: '6%', float: 'hero-float-c' },
-  { emoji: '✨', size: '1.55rem', rotate: 10, bottom: '10%', right: '7%', float: 'hero-float-a' },
-]
-
-function emojiStyle(item: HeroEmoji) {
-  return {
-    top: item.top,
-    left: item.left,
-    right: item.right,
-    bottom: item.bottom,
-    fontSize: item.size,
-    transform: `rotate(${item.rotate}deg)`,
-  }
-}
-</script>
