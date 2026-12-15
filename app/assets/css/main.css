@@ -151,6 +151,24 @@ html {
   animation: hero-float-y 5s ease-in-out 0.7s infinite;
 }
 
+@media (max-width: 639px) {
+  @keyframes hero-float-y-mobile {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  .hero-float-a,
+  .hero-float-b,
+  .hero-float-c {
+    animation-name: hero-float-y-mobile;
+  }
+}
+
 .hero-deco-float {
   --px: 0px;
   --py: 0px;

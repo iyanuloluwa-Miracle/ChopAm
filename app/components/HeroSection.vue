@@ -5,29 +5,30 @@
     @mouseleave="resetParallax"
   >
     <div class="relative mx-auto flex max-w-[1200px] flex-col justify-center px-5 pb-10 pt-2 sm:px-6 sm:pb-12 lg:h-[calc(100svh-5.5rem)] lg:max-h-[calc(100svh-5.5rem)] lg:pb-6 lg:pt-2">
-      <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-8 xl:gap-12">
+      <div class="grid items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-8 xl:gap-12">
         <!-- Left copy -->
-        <div class="relative z-10 mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
+        <div class="relative z-10 mx-auto w-full max-w-xl text-center lg:mx-0 lg:text-left">
           <h1
-            class="hero-rise font-display text-[clamp(2.25rem,5.2vw,3.75rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-ink"
+            class="hero-rise font-display text-[clamp(1.9rem,6.2vw,3.75rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-ink sm:text-[clamp(2.25rem,5.2vw,3.75rem)] sm:leading-[1.02]"
           >
             <span class="block">Wetin I Go</span>
-            <span class="mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 lg:justify-start">
-              <span class="hero-chop-pill relative inline-flex -rotate-[8deg]">
+            <!-- Extra top margin clears the -8deg Chop rotation overlap into line 1 -->
+            <span class="mt-6 flex flex-nowrap items-center justify-center gap-x-1.5 sm:mt-3 sm:gap-x-2 lg:mt-2 lg:justify-start">
+              <span class="hero-chop-pill relative inline-flex shrink-0 -rotate-[8deg]">
                 <span
-                  class="relative inline-flex items-center justify-center rounded-full bg-gradient-to-br from-[#ffb21a] via-brand to-[#e07a00] px-5 py-1.5 text-[clamp(2rem,5vw,3.5rem)] leading-none text-white shadow-[0_10px_24px_rgba(255,166,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] sm:px-7 md:px-8"
+                  class="relative inline-flex items-center justify-center rounded-full bg-gradient-to-br from-[#ffb21a] via-brand to-[#e07a00] px-3.5 py-1.5 text-[clamp(1.7rem,5.8vw,3.5rem)] leading-none text-white shadow-[0_10px_24px_rgba(255,166,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] sm:px-7 sm:text-[clamp(2rem,5vw,3.5rem)] md:px-8"
                 >
                   Chop
                 </span>
                 <span class="pointer-events-none absolute -top-2 -right-1 text-brand" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <svg class="size-5 sm:size-7" viewBox="0 0 28 28" fill="none">
                     <path d="M8 20c4-2 8-8 10-14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
                     <path d="M16 18c3-1 6-4 8-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
                     <path d="M6 12c2-3 3-6 3-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
                   </svg>
                 </span>
                 <span class="pointer-events-none absolute -bottom-1 -left-2 text-brand/80" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <svg class="size-3.5 sm:size-[18px]" viewBox="0 0 18 18" fill="none">
                     <path d="M3 9c3 1 7 2 12 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                   </svg>
                 </span>
@@ -37,14 +38,14 @@
           </h1>
 
           <p
-            class="hero-rise-delay-1 mx-auto mt-4 max-w-[480px] text-[clamp(0.95rem,2vw,1.125rem)] leading-relaxed text-muted lg:mx-0"
+            class="hero-rise-delay-1 mx-auto mt-5 max-w-[480px] text-[clamp(0.95rem,2.8vw,1.125rem)] leading-relaxed text-muted sm:mt-4 lg:mx-0"
           >
             Tell us your budget and how many people dey chop.
             We go help you plan your meals for the week and
             make your market list.
           </p>
 
-          <div class="hero-rise-delay-2 mt-5 sm:mt-6">
+          <div class="hero-rise-delay-2 mt-6 sm:mt-6">
             <a
               href="#join-waitlist"
               class="hero-cta group inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-8 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] sm:h-[56px] sm:px-10 sm:text-lg"
@@ -58,9 +59,9 @@
           </div>
         </div>
 
-        <!-- Right visual — height-capped so the hero stays on one screen -->
+        <!-- Right visual — natural height on mobile; viewport-capped from lg up -->
         <div class="relative mx-auto w-full max-w-[480px] lg:mx-0 lg:flex lg:h-full lg:max-h-full lg:max-w-none lg:items-center">
-          <div class="relative mx-auto h-[min(30rem,62svh)] w-full sm:h-[min(32rem,64svh)] lg:h-[min(36rem,calc(100svh-7rem))] lg:max-h-full">
+          <div class="relative mx-auto h-[min(30rem,70svh)] w-full sm:h-[min(32rem,64svh)] lg:h-[min(36rem,calc(100svh-7rem))] lg:max-h-full">
             <!-- Orange stage -->
             <div
               class="absolute top-[16%] right-0 h-[76%] w-[86%] overflow-hidden rounded-[2.4rem] sm:rounded-[3.2rem] lg:rounded-[64px]"
@@ -80,12 +81,12 @@
               aria-hidden="true"
             />
 
-            <!-- Person cutout — full figure fits inside the height cap -->
+            <!-- Person cutout — full figure fits inside the stage -->
             <div class="hero-person-in absolute inset-0 z-[5]">
               <img
                 src="/hero/chopam-hero-woman.png"
                 alt="Cheerful Nigerian woman holding a plate of jollof rice, plantain and grilled chicken"
-                class="pointer-events-none mx-auto h-full w-full origin-bottom scale-[1.06] object-contain object-bottom drop-shadow-[0_30px_45px_rgba(120,60,0,0.3)] sm:scale-[1.08]"
+                class="pointer-events-none mx-auto h-full w-full origin-bottom scale-[1.04] object-contain object-bottom drop-shadow-[0_30px_45px_rgba(120,60,0,0.3)] sm:scale-[1.06] md:scale-[1.08]"
                 width="864"
                 height="1152"
                 fetchpriority="high"
@@ -139,16 +140,16 @@
 
             <!-- Top-left: Today's Pick -->
             <div
-              class="hero-card-in-a hero-float-a absolute top-[16%] left-0 z-20 flex max-w-[210px] items-center gap-3 rounded-[20px] border border-black/5 bg-white/95 px-3.5 py-3 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:max-w-none sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5"
+              class="hero-card-in-a hero-float-a absolute top-[8%] left-0 z-20 flex w-[min(100%,9.75rem)] max-w-[46%] items-center gap-2 rounded-[16px] border border-black/5 bg-white/95 px-2.5 py-2 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:top-[16%] sm:w-auto sm:max-w-[210px] sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5 lg:max-w-none"
             >
-              <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#fff1d6] text-xl sm:size-12 sm:text-2xl">
+              <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#fff1d6] text-base sm:size-12 sm:rounded-2xl sm:text-2xl">
                 😋
               </span>
               <div class="min-w-0 text-left leading-tight">
-                <p class="text-sm font-extrabold text-ink sm:text-[15px]">
+                <p class="text-[11px] font-extrabold text-ink sm:text-[15px]">
                   Today's Pick
                 </p>
-                <p class="mt-0.5 truncate text-xs font-medium text-muted sm:text-sm">
+                <p class="mt-0.5 truncate text-[10px] font-medium text-muted sm:text-sm">
                   Party Jollof & Dodo
                 </p>
               </div>
@@ -156,16 +157,16 @@
 
             <!-- Bottom-left: Weekly Budget -->
             <div
-              class="hero-card-in-b hero-float-b absolute bottom-[4%] left-0 z-20 flex max-w-[220px] items-center gap-3 rounded-[20px] border border-black/5 bg-white/95 px-3.5 py-3 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:max-w-none sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5"
+              class="hero-card-in-b hero-float-b absolute bottom-[2%] left-0 z-20 flex w-[min(100%,9.75rem)] max-w-[46%] items-center gap-2 rounded-[16px] border border-black/5 bg-white/95 px-2.5 py-2 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:bottom-[4%] sm:w-auto sm:max-w-[220px] sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5 lg:max-w-none"
             >
-              <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#e8f8ef] text-xl sm:size-12 sm:text-2xl">
+              <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#e8f8ef] text-base sm:size-12 sm:rounded-2xl sm:text-2xl">
                 💰
               </span>
               <div class="min-w-0 text-left leading-tight">
-                <p class="text-sm font-extrabold text-ink sm:text-[15px]">
+                <p class="text-[11px] font-extrabold text-ink sm:text-[15px]">
                   Weekly Budget
                 </p>
-                <p class="mt-0.5 truncate text-xs font-medium text-muted sm:text-sm">
+                <p class="mt-0.5 truncate text-[10px] font-medium text-muted sm:text-sm">
                   ₦20,000 · Example
                 </p>
               </div>
@@ -173,16 +174,16 @@
 
             <!-- Bottom-right: Market List -->
             <div
-              class="hero-card-in-c hero-float-c absolute right-1 bottom-[12%] z-20 flex max-w-[220px] items-center gap-3 rounded-[20px] border border-black/5 bg-white/95 px-3.5 py-3 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:right-0 sm:max-w-none sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5"
+              class="hero-card-in-c hero-float-c absolute right-0 bottom-[16%] z-20 flex w-[min(100%,9.75rem)] max-w-[46%] items-center gap-2 rounded-[16px] border border-black/5 bg-white/95 px-2.5 py-2 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:right-0 sm:bottom-[12%] sm:w-auto sm:max-w-[220px] sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5 lg:max-w-none"
             >
-              <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#ffe8d6] text-xl sm:size-12 sm:text-2xl">
+              <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#ffe8d6] text-base sm:size-12 sm:rounded-2xl sm:text-2xl">
                 🛒
               </span>
               <div class="min-w-0 text-left leading-tight">
-                <p class="text-sm font-extrabold text-ink sm:text-[15px]">
+                <p class="text-[11px] font-extrabold text-ink sm:text-[15px]">
                   Market List
                 </p>
-                <p class="mt-0.5 truncate text-xs font-medium text-muted sm:text-sm">
+                <p class="mt-0.5 truncate text-[10px] font-medium text-muted sm:text-sm">
                   Rice, pepper & plantain
                 </p>
               </div>
