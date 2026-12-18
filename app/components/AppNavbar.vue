@@ -112,7 +112,7 @@ const navLinks = [
   { to: '/#how-it-works', label: 'How it works' },
   { to: '/#features', label: 'Features' },
   { to: '/#faq', label: 'FAQ' },
-  { to: '/#contact', label: 'Contact us' },
+  { to: '/#contact-us', label: 'Contact us' },
 ]
 
 const menuOpen = ref(false)

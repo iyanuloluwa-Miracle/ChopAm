@@ -5,6 +5,18 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    // Optional admin notify webhook (server-only)
+    contactNotifyWebhook: '',
+    public: {
+      // Optional public contact channels — leave blank to hide from the UI
+      contactEmail: '',
+      contactWhatsapp: '',
+      contactInstagram: '',
+      contactTwitter: '',
+      contactTiktok: '',
+    },
+  },
   app: {
     head: {
       link: [
