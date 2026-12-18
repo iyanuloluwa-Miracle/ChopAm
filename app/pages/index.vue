@@ -6,6 +6,8 @@
 
     <FeaturesSection />
 
+    <WaitlistSection />
+
     <div class="mx-auto max-w-2xl space-y-10 px-6 py-10 text-center">
       <section id="faq" class="scroll-mt-28">
         <h2 class="text-2xl font-bold text-brand">
@@ -19,7 +21,5 @@
         </h2>
       </section>
     </div>
-
-    <WaitlistSection />
   </div>
 </template>
