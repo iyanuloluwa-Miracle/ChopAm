@@ -81,15 +81,66 @@
               aria-hidden="true"
             />
 
-            <!-- Person cutout — full figure fits inside the stage -->
+            <!-- Person cutout — placeholder while loading / on error -->
             <div class="hero-person-in absolute inset-0 z-[5]">
+              <div
+                v-show="imageStatus !== 'loaded'"
+                class="hero-person-placeholder pointer-events-none absolute inset-x-[12%] bottom-0 top-[8%] rounded-[40%] bg-gradient-to-b from-white/35 via-[#ffe0a3]/50 to-[#e07a00]/25"
+                :class="{ 'hero-person-shimmer': imageStatus === 'loading' && !reduceMotion }"
+                aria-hidden="true"
+              />
+
+              <picture
+                v-if="!preferLightJpg && imageStatus !== 'error'"
+                :key="`full-${imageKey}`"
+              >
+                <source
+                  type="image/webp"
+                  :srcset="`${heroAssets.mobileWebp} 540w, ${heroAssets.desktopWebp} 864w`"
+                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 480px, 540px"
+                >
+                <source
+                  type="image/jpeg"
+                  :srcset="`${heroAssets.mobileJpg} 540w, ${heroAssets.desktopJpg} 864w`"
+                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 480px, 540px"
+                >
+                <img
+                  ref="heroImg"
+                  :src="heroAssets.desktopJpg"
+                  alt="Cheerful Nigerian woman holding a plate of jollof rice, plantain and grilled chicken"
+                  class="pointer-events-none mx-auto h-full w-full origin-bottom scale-[1.04] object-contain object-bottom drop-shadow-[0_30px_45px_rgba(120,60,0,0.3)] transition-opacity duration-500 ease-out sm:scale-[1.06] md:scale-[1.08]"
+                  :class="[
+                    imageStatus === 'loaded' ? 'opacity-100' : 'opacity-0',
+                    reduceMotion ? 'duration-0' : '',
+                  ]"
+                  width="864"
+                  height="1152"
+                  fetchpriority="high"
+                  decoding="async"
+                  @load="onHeroLoad"
+                  @error="onHeroError"
+                >
+              </picture>
+
               <img
-                src="/hero/chopam-hero-woman.png"
+                v-else-if="imageStatus !== 'error'"
+                :key="`light-${imageKey}`"
+                ref="heroImg"
+                :src="heroAssets.desktopJpg"
+                :srcset="`${heroAssets.mobileJpg} 540w, ${heroAssets.desktopJpg} 864w`"
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 480px, 540px"
                 alt="Cheerful Nigerian woman holding a plate of jollof rice, plantain and grilled chicken"
-                class="pointer-events-none mx-auto h-full w-full origin-bottom scale-[1.04] object-contain object-bottom drop-shadow-[0_30px_45px_rgba(120,60,0,0.3)] sm:scale-[1.06] md:scale-[1.08]"
+                class="pointer-events-none mx-auto h-full w-full origin-bottom scale-[1.04] object-contain object-bottom drop-shadow-[0_30px_45px_rgba(120,60,0,0.3)] transition-opacity duration-500 ease-out sm:scale-[1.06] md:scale-[1.08]"
+                :class="[
+                  imageStatus === 'loaded' ? 'opacity-100' : 'opacity-0',
+                  reduceMotion ? 'duration-0' : '',
+                ]"
                 width="864"
                 height="1152"
                 fetchpriority="high"
+                decoding="async"
+                @load="onHeroLoad"
+                @error="onHeroError"
               >
             </div>
 
@@ -196,7 +247,80 @@
 </template>
 
 <script setup lang="ts">
+const heroAssets = {
+  desktopWebp: '/hero/chopam-hero-woman.webp',
+  mobileWebp: '/hero/chopam-hero-woman-540.webp',
+  desktopJpg: '/hero/chopam-hero-woman.jpg',
+  mobileJpg: '/hero/chopam-hero-woman-540.jpg',
+} as const
+
+type ImageStatus = 'loading' | 'loaded' | 'error'
+
 const parallax = ref({ x: 0, y: 0 })
+const heroImg = ref<HTMLImageElement | null>(null)
+const imageStatus = ref<ImageStatus>('loading')
+const imageKey = ref(0)
+const preferLightJpg = ref(false)
+const reduceMotion = ref(false)
+let hasRetried = false
+let retryTimer: ReturnType<typeof setTimeout> | null = null
+
+function markLoaded() {
+  imageStatus.value = 'loaded'
+}
+
+function onHeroLoad() {
+  markLoaded()
+}
+
+function onHeroError() {
+  if (!hasRetried) {
+    hasRetried = true
+    imageStatus.value = 'loading'
+    retryTimer = setTimeout(() => {
+      imageKey.value += 1
+    }, 1500)
+    return
+  }
+
+  imageStatus.value = 'error'
+}
+
+function syncCachedImage() {
+  const img = heroImg.value
+  if (img && img.complete && img.naturalWidth > 0) {
+    markLoaded()
+  }
+}
+
+function detectConnectionHints() {
+  if (import.meta.server) return
+
+  reduceMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const connection = (navigator as Navigator & {
+    connection?: { saveData?: boolean, effectiveType?: string }
+  }).connection
+
+  const effectiveType = connection?.effectiveType ?? ''
+  preferLightJpg.value = Boolean(
+    connection?.saveData
+    || effectiveType === 'slow-2g'
+    || effectiveType === '2g',
+  )
+}
+
+watch(heroImg, (img) => {
+  if (!img || imageStatus.value === 'loaded') return
+  if (img.complete && img.naturalWidth > 0) {
+    markLoaded()
+    return
+  }
+  // Missed @load if the resource finished between render and listener attach
+  img.decode?.().then(() => {
+    if (img.naturalWidth > 0) markLoaded()
+  }).catch(() => {})
+}, { flush: 'post' })
 
 function onParallax(event: MouseEvent) {
   if (import.meta.server) return
@@ -221,4 +345,19 @@ function decoVars(factor: number, delay: number) {
     animationDelay: `${delay}s`,
   }
 }
+
+onBeforeMount(() => {
+  detectConnectionHints()
+})
+
+onMounted(() => {
+  nextTick(() => {
+    syncCachedImage()
+    requestAnimationFrame(() => syncCachedImage())
+  })
+})
+
+onBeforeUnmount(() => {
+  if (retryTimer) clearTimeout(retryTimer)
+})
 </script>
