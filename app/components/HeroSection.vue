@@ -53,8 +53,8 @@
               Join the waitlist
               <span class="hero-cta-arrow inline-block transition-transform duration-300" aria-hidden="true">→</span>
             </a>
-            <p class="hero-rise-delay-3 mt-3 text-sm font-medium text-muted/90">
-              Be among the first to try ChopAm.
+            <p class="hero-rise-delay-3 mt-3 text-sm font-medium text-muted/90" aria-live="polite">
+              {{ heroSocialProof }}
             </p>
           </div>
         </div>
@@ -256,6 +256,18 @@ const heroAssets = {
 
 type ImageStatus = 'loading' | 'loaded' | 'error'
 
+const { count, formatCount, fetchCount, hasFetched } = useWaitlist()
+
+const heroSocialProof = computed(() => {
+  if (!hasFetched.value || count.value <= 0) {
+    return 'Be among the first to try ChopAm.'
+  }
+  if (count.value === 1) {
+    return '🎉 Join 1 other waiting for ChopAm!'
+  }
+  return `🎉 Join ${formatCount(count.value)} others waiting for ChopAm!`
+})
+
 const parallax = ref({ x: 0, y: 0 })
 const heroImg = ref<HTMLImageElement | null>(null)
 const imageStatus = ref<ImageStatus>('loading')
@@ -351,6 +363,7 @@ onBeforeMount(() => {
 })
 
 onMounted(() => {
+  void fetchCount()
   nextTick(() => {
     syncCachedImage()
     requestAnimationFrame(() => syncCachedImage())

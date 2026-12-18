@@ -18,12 +18,8 @@
           Contact us
         </h2>
       </section>
-
-      <section id="join-waitlist" class="scroll-mt-28">
-        <h2 class="text-2xl font-bold text-brand">
-          Join waitlist
-        </h2>
-      </section>
     </div>
+
+    <WaitlistSection />
   </div>
 </template>
