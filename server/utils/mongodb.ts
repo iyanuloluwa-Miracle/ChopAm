@@ -116,3 +116,31 @@ export async function getWaitlistCollection() {
   await ensureWaitlistIndexes(db)
   return db.collection('waitlist')
 }
+
+let contactIndexesReady: Promise<void> | null = null
+
+async function ensureContactIndexes(db: Db) {
+  if (!contactIndexesReady) {
+    contactIndexesReady = (async () => {
+      try {
+        await db.collection('contact_messages').createIndexes([
+          { key: { createdAt: -1 }, name: 'contact_createdAt_desc' },
+          { key: { status: 1 }, name: 'contact_status' },
+        ])
+      }
+      catch (error) {
+        contactIndexesReady = null
+        console.error('[mongodb] failed to ensure contact indexes', error)
+        throw error
+      }
+    })()
+  }
+
+  await contactIndexesReady
+}
+
+export async function getContactMessagesCollection() {
+  const db = await getDb()
+  await ensureContactIndexes(db)
+  return db.collection('contact_messages')
+}
