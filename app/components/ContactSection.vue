@@ -2,7 +2,7 @@
   <section
     id="contact-us"
     ref="sectionRef"
-    class="scroll-mt-28 bg-white px-4 py-12 pb-28 sm:px-6 sm:py-16 sm:pb-24 lg:px-8 lg:py-20"
+    class="scroll-mt-28 bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
   >
     <div
       class="mx-auto grid max-w-[1200px] items-start gap-10 lg:grid-cols-2 lg:items-center lg:gap-14"
