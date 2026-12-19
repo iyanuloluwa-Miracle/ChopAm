@@ -2,7 +2,7 @@
   <section
     id="how-it-works"
     ref="sectionRef"
-    class="scroll-mt-28 overflow-x-clip bg-white px-5 py-14 sm:px-6 sm:py-16 lg:py-20"
+    class="scroll-mt-28 bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
   >
     <div class="mx-auto max-w-[1200px]">
       <!-- Header -->
@@ -35,11 +35,11 @@
       </div>
 
       <!-- Steps -->
-      <ol class="relative mt-12 grid grid-cols-1 gap-10 sm:mt-14 md:grid-cols-3 md:gap-6 lg:gap-8">
+      <ol class="relative mt-10 grid grid-cols-1 gap-8 sm:mt-14 md:grid-cols-3 md:gap-5 lg:gap-8">
         <li
           v-for="(step, index) in steps"
           :key="step.number"
-          class="relative flex flex-col items-center text-center transition duration-700 ease-out md:min-h-0"
+          class="relative flex min-w-0 flex-col items-center text-center transition duration-700 ease-out md:min-h-0"
           :class="visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'"
           :style="{ transitionDelay: visible ? `${index * 120 + 80}ms` : '0ms' }"
         >
@@ -80,7 +80,7 @@
           <!-- Desktop curved dotted arrow to next step -->
           <svg
             v-if="index < steps.length - 1"
-            class="pointer-events-none absolute top-[3.25rem] -right-6 z-10 hidden h-12 w-12 text-brand md:block lg:-right-8 lg:h-14 lg:w-16"
+            class="pointer-events-none absolute top-[3.25rem] -right-4 z-10 hidden h-10 w-10 text-brand md:block lg:-right-8 lg:h-14 lg:w-16"
             :class="index === 0 ? '-mt-2' : 'mt-3'"
             viewBox="0 0 80 48"
             fill="none"
