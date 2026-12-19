@@ -147,24 +147,6 @@
           </svg>
         </li>
       </ol>
-
-      <!-- CTA -->
-      <div
-        class="mt-12 flex flex-col items-center text-center transition duration-700 ease-out sm:mt-14"
-        :class="visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'"
-        :style="{ transitionDelay: visible ? '420ms' : '0ms' }"
-      >
-        <a
-          href="#join-waitlist"
-          class="hero-cta group inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-8 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] sm:h-[56px] sm:px-10 sm:text-lg"
-        >
-          Join the waitlist
-          <span class="hero-cta-arrow inline-block transition-transform duration-300" aria-hidden="true">→</span>
-        </a>
-        <p class="mt-3 text-sm font-medium text-muted/90">
-          Be among the first to try ChopAm.
-        </p>
-      </div>
     </div>
   </section>
 </template>
