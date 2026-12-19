@@ -1,7 +1,7 @@
 <template>
   <section
     id="features"
-    class="scroll-mt-28 bg-white px-5 py-14 sm:px-6 sm:py-16 lg:py-20"
+    class="scroll-mt-28 bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
   >
     <div class="mx-auto max-w-[1200px]">
       <div class="mx-auto max-w-xl text-center sm:max-w-2xl">
@@ -19,7 +19,7 @@
         <article
           v-for="feature in features"
           :key="feature.title"
-          class="flex h-full flex-col items-center rounded-[20px] border border-brand/10 bg-white px-5 py-[22px] text-center shadow-[0_2px_4px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(255,166,0,0.18)]"
+          class="flex h-full min-w-0 flex-col items-center rounded-[20px] border border-brand/10 bg-white px-4 py-[22px] text-center shadow-[0_2px_4px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(255,166,0,0.18)] sm:px-5"
         >
           <!-- Icon row: equal box, centred -->
           <div class="flex size-[100px] shrink-0 items-center justify-center">
