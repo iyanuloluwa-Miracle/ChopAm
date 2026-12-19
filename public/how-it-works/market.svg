@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-  <ellipse cx="80" cy="140" rx="50" ry="8" fill="#FFA600" opacity="0.18"/>
-  <path d="M40 70h80l-8 52a12 12 0 0 1-12 10H60a12 12 0 0 1-12-10L40 70z" fill="#E07A00"/>
-  <path d="M40 70h80l-8 52a12 12 0 0 1-12 10H60a12 12 0 0 1-12-10L40 70z" fill="#FFA600" opacity="0.35"/>
-  <path d="M48 70c0-18 10-30 32-30s32 12 32 30" stroke="#8B4513" stroke-width="6" stroke-linecap="round" fill="none"/>
-  <circle cx="58" cy="88" r="10" fill="#E53935"/>
-  <circle cx="58" cy="88" r="4" fill="#C62828" opacity="0.4"/>
-  <circle cx="78" cy="84" r="9" fill="#D32F2F"/>
-  <circle cx="96" cy="90" r="8" fill="#43A047"/>
-  <circle cx="96" cy="90" r="3" fill="#2E7D32" opacity="0.35"/>
-  <ellipse cx="70" cy="104" rx="11" ry="9" fill="#F5F5F5"/>
-  <ellipse cx="70" cy="104" rx="7" ry="5" fill="#E0E0E0"/>
-  <circle cx="108" cy="108" r="7" fill="#FF7043"/>
-  <path d="M52 58c4-6 10-8 14-6" stroke="#43A047" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="118" cy="62" r="3" fill="#FFA600" opacity="0.8"/>
-  <circle cx="42" cy="64" r="2.5" fill="#FFB21A" opacity="0.7"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" viewBox="0 0 160 160"><ellipse cx="80" cy="140" fill="#FFA600" opacity=".18" rx="50" ry="8"/><path fill="#E07A00" d="M40 70h80l-8 52a12 12 0 0 1-12 10H60a12 12 0 0 1-12-10L40 70z"/><path fill="#FFA600" d="M40 70h80l-8 52a12 12 0 0 1-12 10H60a12 12 0 0 1-12-10L40 70z" opacity=".35"/><path fill="none" stroke="#8B4513" stroke-linecap="round" stroke-width="6" d="M48 70c0-18 10-30 32-30s32 12 32 30"/><circle cx="58" cy="88" r="10" fill="#E53935"/><circle cx="58" cy="88" r="4" fill="#C62828" opacity=".4"/><circle cx="78" cy="84" r="9" fill="#D32F2F"/><circle cx="96" cy="90" r="8" fill="#43A047"/><circle cx="96" cy="90" r="3" fill="#2E7D32" opacity=".35"/><ellipse cx="70" cy="104" fill="#F5F5F5" rx="11" ry="9"/><ellipse cx="70" cy="104" fill="#E0E0E0" rx="7" ry="5"/><circle cx="108" cy="108" r="7" fill="#FF7043"/><path stroke="#43A047" stroke-linecap="round" stroke-width="3" d="M52 58c4-6 10-8 14-6"/><circle cx="118" cy="62" r="3" fill="#FFA600" opacity=".8"/><circle cx="42" cy="64" r="2.5" fill="#FFB21A" opacity=".7"/></svg>
