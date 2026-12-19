@@ -2,15 +2,15 @@
   <section
     id="contact-us"
     ref="sectionRef"
-    class="scroll-mt-28 overflow-x-clip bg-white px-5 py-14 pb-28 sm:px-6 sm:py-16 sm:pb-20 lg:py-20"
+    class="scroll-mt-28 bg-white px-4 py-12 pb-28 sm:px-6 sm:py-16 sm:pb-24 lg:px-8 lg:py-20"
   >
     <div
-      class="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-2 lg:gap-14"
+      class="mx-auto grid max-w-[1200px] items-start gap-10 lg:grid-cols-2 lg:items-center lg:gap-14"
       :class="visible ? 'opacity-100' : 'opacity-0'"
     >
       <!-- Left column -->
       <div
-        class="transition duration-700 ease-out"
+        class="min-w-0 transition duration-700 ease-out"
         :class="visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'"
       >
         <span class="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1D6] px-3.5 py-1.5 text-sm font-bold text-ink ring-1 ring-brand/15">
@@ -37,7 +37,7 @@
           <img
             src="/contact/chopam-contact-illustration.jpg"
             alt="Cheerful person holding a phone with chat bubbles and Nigerian food doodles"
-            class="contact-float relative z-10 mx-auto w-full max-w-[18rem] object-contain drop-shadow-[0_18px_40px_rgba(255,166,0,0.22)] sm:max-w-[22rem]"
+            class="contact-float relative z-10 mx-auto h-auto w-full max-w-[16rem] object-contain drop-shadow-[0_18px_40px_rgba(255,166,0,0.22)] sm:max-w-[22rem]"
             width="440"
             height="440"
             loading="lazy"
@@ -72,11 +72,11 @@
 
       <!-- Right column: form card -->
       <div
-        class="transition duration-700 ease-out"
+        class="min-w-0 transition duration-700 ease-out"
         :class="visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'"
         style="transition-delay: 120ms"
       >
-        <div class="rounded-[1.75rem] border border-black/5 bg-white p-5 shadow-[0_16px_48px_rgba(40,20,0,0.08)] sm:p-7 lg:p-8">
+        <div class="rounded-[1.75rem] border border-black/5 bg-white p-4 shadow-[0_16px_48px_rgba(40,20,0,0.08)] sm:p-7 lg:p-8">
           <div
             v-if="status === 'success'"
             class="flex flex-col items-center py-6 text-center sm:py-8"
@@ -160,7 +160,7 @@
                 required
                 :disabled="submitting"
                 placeholder="Enter your full name"
-                class="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
+                class="h-12 w-full min-w-0 rounded-2xl border border-black/10 bg-white px-4 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
                 :aria-invalid="Boolean(errors.fullName)"
                 :aria-describedby="errors.fullName ? 'contact-name-error' : undefined"
               >
@@ -188,7 +188,7 @@
                 required
                 :disabled="submitting"
                 placeholder="Enter your email address"
-                class="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
+                class="h-12 w-full min-w-0 rounded-2xl border border-black/10 bg-white px-4 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
                 :aria-invalid="Boolean(errors.email)"
                 :aria-describedby="errors.email ? 'contact-email-error' : undefined"
               >
@@ -212,7 +212,7 @@
                 name="subject"
                 required
                 :disabled="submitting"
-                class="h-12 w-full appearance-none rounded-2xl border border-black/10 bg-white bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat px-4 pr-10 text-base text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
+                class="h-12 w-full min-w-0 appearance-none rounded-2xl border border-black/10 bg-white bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat px-4 pr-10 text-base text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
                 style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 24 24%22 stroke=%22%235c5c5c%22%3E%3Cpath stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22 d=%22M19 9l-7 7-7-7%22/%3E%3C/svg%3E')"
                 :aria-invalid="Boolean(errors.subject)"
               >
@@ -260,7 +260,7 @@
                 rows="5"
                 :maxlength="MESSAGE_MAX_LENGTH"
                 placeholder="Tell us how we can help..."
-                class="min-h-[140px] w-full resize-y rounded-2xl border border-black/10 bg-white px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
+                class="min-h-[140px] w-full min-w-0 resize-y rounded-2xl border border-black/10 bg-white px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
                 :aria-invalid="Boolean(errors.message)"
                 :aria-describedby="errors.message ? 'contact-message-error' : 'contact-privacy'"
               />
