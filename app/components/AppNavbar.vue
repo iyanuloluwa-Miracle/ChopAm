@@ -1,5 +1,5 @@
 <template>
-  <header class="pointer-events-none fixed inset-x-0 top-0 z-50 pt-4 sm:pt-5">
+  <header class="pointer-events-none fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-5">
     <div class="pointer-events-none mx-auto max-w-[1200px] px-4 sm:px-6">
       <nav
         class="pointer-events-auto relative w-full rounded-full border border-black/5 bg-white px-2 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
@@ -25,7 +25,7 @@
               v-for="item in navLinks"
               :key="item.to"
               :to="item.to"
-              class="whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium text-black transition-colors hover:bg-brand/10 hover:text-black"
+              class="whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium text-black transition-colors hover:bg-brand/10 hover:text-black lg:px-3.5"
             >
               {{ item.label }}
             </NuxtLink>
@@ -34,7 +34,7 @@
           <div class="relative z-10 flex shrink-0 items-center gap-1">
             <NuxtLink
               to="/#join-waitlist"
-              class="whitespace-nowrap rounded-full bg-brand px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-deep hover:text-white sm:px-3.5"
+              class="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-brand px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-deep hover:text-white sm:px-3.5"
               @click="closeMenu"
             >
               <span class="sm:hidden">Join</span>
@@ -43,7 +43,7 @@
 
             <button
               type="button"
-              class="inline-flex size-9 items-center justify-center rounded-full text-black transition-colors hover:bg-brand/10 md:hidden"
+              class="inline-flex size-11 items-center justify-center rounded-full text-black transition-colors hover:bg-brand/10 md:hidden"
               :aria-expanded="menuOpen"
               aria-controls="mobile-nav"
               :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
@@ -81,7 +81,7 @@
       <div
         id="mobile-nav"
         class="pointer-events-auto mt-2 overflow-hidden transition-[max-height,opacity] duration-300 ease-out md:hidden"
-        :class="menuOpen ? 'max-h-80 opacity-100' : 'pointer-events-none max-h-0 opacity-0'"
+        :class="menuOpen ? 'max-h-[min(24rem,calc(100dvh-6rem))] opacity-100' : 'pointer-events-none max-h-0 opacity-0'"
         :aria-hidden="!menuOpen"
       >
         <div class="rounded-3xl border border-black/5 bg-white p-2 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
