@@ -13,8 +13,10 @@
         class="min-w-0 transition duration-700 ease-out"
         :class="visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'"
       >
-        <h2 class="font-display text-[clamp(1.85rem,4.5vw,2.75rem)] font-extrabold tracking-[-0.03em] text-ink text-balance">
-          Oya, Let's Talk!
+        <h2 class="font-display text-[clamp(1.45rem,4.2vw,2.35rem)] font-extrabold tracking-[-0.02em]">
+          <span class="inline-block -rotate-[8deg] rounded-full bg-brand px-4 py-1.5 text-white shadow-[0_8px_20px_rgba(255,166,0,0.35)] sm:px-7">
+            Oya, Let's Talk!
+          </span>
         </h2>
 
         <p class="mt-4 max-w-md text-[clamp(0.95rem,2vw,1.125rem)] leading-relaxed text-muted">
