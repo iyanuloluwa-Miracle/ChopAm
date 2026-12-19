@@ -4,16 +4,16 @@
     @mousemove="onParallax"
     @mouseleave="resetParallax"
   >
-    <div class="relative mx-auto flex max-w-[1200px] flex-col justify-center px-5 pb-10 pt-2 sm:px-6 sm:pb-12 lg:h-[calc(100svh-5.5rem)] lg:max-h-[calc(100svh-5.5rem)] lg:pb-6 lg:pt-2">
-      <div class="grid items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-8 xl:gap-12">
+    <div class="relative mx-auto flex max-w-[1200px] flex-col justify-center px-4 pb-10 pt-2 sm:px-6 sm:pb-12 lg:min-h-[min(40rem,calc(100svh-5.5rem))] lg:pb-6 lg:pt-2">
+      <div class="grid min-w-0 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-8 xl:gap-12">
         <!-- Left copy -->
-        <div class="relative z-10 mx-auto w-full max-w-xl text-center lg:mx-0 lg:text-left">
+        <div class="relative z-10 mx-auto w-full min-w-0 max-w-xl text-center lg:mx-0 lg:text-left">
           <h1
             class="hero-rise font-display text-[clamp(1.9rem,6.2vw,3.75rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-ink sm:text-[clamp(2.25rem,5.2vw,3.75rem)] sm:leading-[1.02]"
           >
             <span class="block">Wetin I Go</span>
             <!-- Extra top margin clears the -8deg Chop rotation overlap into line 1 -->
-            <span class="mt-6 flex flex-nowrap items-center justify-center gap-x-1.5 sm:mt-3 sm:gap-x-2 lg:mt-2 lg:justify-start">
+            <span class="mt-6 flex flex-wrap items-center justify-center gap-x-1.5 sm:mt-6 sm:gap-x-2 md:mt-8 lg:mt-5 lg:flex-nowrap lg:justify-start">
               <span class="hero-chop-pill relative inline-flex shrink-0 -rotate-[8deg]">
                 <span
                   class="relative inline-flex items-center justify-center rounded-full bg-gradient-to-br from-[#ffb21a] via-brand to-[#e07a00] px-3.5 py-1.5 text-[clamp(1.7rem,5.8vw,3.5rem)] leading-none text-white shadow-[0_10px_24px_rgba(255,166,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] sm:px-7 sm:text-[clamp(2rem,5vw,3.5rem)] md:px-8"
@@ -61,7 +61,7 @@
 
         <!-- Right visual — natural height on mobile; viewport-capped from lg up -->
         <div class="relative mx-auto w-full max-w-[480px] lg:mx-0 lg:flex lg:h-full lg:max-h-full lg:max-w-none lg:items-center">
-          <div class="relative mx-auto h-[min(30rem,70svh)] w-full sm:h-[min(32rem,64svh)] lg:h-[min(36rem,calc(100svh-7rem))] lg:max-h-full">
+          <div class="relative mx-auto h-[clamp(22rem,72svh,32rem)] w-full sm:h-[clamp(24rem,68svh,34rem)] lg:h-[min(36rem,calc(100svh-7rem))]">
             <!-- Orange stage -->
             <div
               class="absolute top-[16%] right-0 h-[76%] w-[86%] overflow-hidden rounded-[2.4rem] sm:rounded-[3.2rem] lg:rounded-[64px]"
@@ -191,7 +191,7 @@
 
             <!-- Top-left: Today's Pick -->
             <div
-              class="hero-card-in-a hero-float-a absolute top-[8%] left-0 z-20 flex w-[min(100%,9.75rem)] max-w-[46%] items-center gap-2 rounded-[16px] border border-black/5 bg-white/95 px-2.5 py-2 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:top-[16%] sm:w-auto sm:max-w-[210px] sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5 lg:max-w-none"
+              class="hero-card-in-a hero-float-a absolute top-[8%] left-0 z-20 flex w-[min(100%,11.25rem)] max-w-[calc(50%-0.35rem)] items-center gap-2 rounded-[16px] border border-black/5 bg-white/95 px-2.5 py-2 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:top-[16%] sm:w-auto sm:max-w-[min(100%,15rem)] sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5"
             >
               <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#fff1d6] text-base sm:size-12 sm:rounded-2xl sm:text-2xl">
                 😋
@@ -200,7 +200,7 @@
                 <p class="text-[11px] font-extrabold text-ink sm:text-[15px]">
                   Today's Pick
                 </p>
-                <p class="mt-0.5 truncate text-[10px] font-medium text-muted sm:text-sm">
+                <p class="mt-0.5 text-[10px] font-medium leading-snug text-muted sm:text-sm">
                   Party Jollof & Dodo
                 </p>
               </div>
@@ -208,7 +208,7 @@
 
             <!-- Bottom-left: Weekly Budget -->
             <div
-              class="hero-card-in-b hero-float-b absolute bottom-[2%] left-0 z-20 flex w-[min(100%,9.75rem)] max-w-[46%] items-center gap-2 rounded-[16px] border border-black/5 bg-white/95 px-2.5 py-2 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:bottom-[4%] sm:w-auto sm:max-w-[220px] sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5 lg:max-w-none"
+              class="hero-card-in-b hero-float-b absolute bottom-[2%] left-0 z-20 flex w-[min(100%,11.25rem)] max-w-[calc(50%-0.35rem)] items-center gap-2 rounded-[16px] border border-black/5 bg-white/95 px-2.5 py-2 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:bottom-[4%] sm:w-auto sm:max-w-[min(100%,15.5rem)] sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5"
             >
               <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#e8f8ef] text-base sm:size-12 sm:rounded-2xl sm:text-2xl">
                 💰
@@ -217,7 +217,7 @@
                 <p class="text-[11px] font-extrabold text-ink sm:text-[15px]">
                   Weekly Budget
                 </p>
-                <p class="mt-0.5 truncate text-[10px] font-medium text-muted sm:text-sm">
+                <p class="mt-0.5 text-[10px] font-medium leading-snug text-muted sm:text-sm">
                   ₦20,000 · Example
                 </p>
               </div>
@@ -225,7 +225,7 @@
 
             <!-- Bottom-right: Market List -->
             <div
-              class="hero-card-in-c hero-float-c absolute right-0 bottom-[16%] z-20 flex w-[min(100%,9.75rem)] max-w-[46%] items-center gap-2 rounded-[16px] border border-black/5 bg-white/95 px-2.5 py-2 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:right-0 sm:bottom-[12%] sm:w-auto sm:max-w-[220px] sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5 lg:max-w-none"
+              class="hero-card-in-c hero-float-c absolute right-0 bottom-[16%] z-20 flex w-[min(100%,11.25rem)] max-w-[calc(50%-0.35rem)] items-center gap-2 rounded-[16px] border border-black/5 bg-white/95 px-2.5 py-2 shadow-[0_12px_30px_rgba(40,20,0,0.12)] backdrop-blur-sm sm:right-0 sm:bottom-[12%] sm:w-auto sm:max-w-[min(100%,15.5rem)] sm:gap-3.5 sm:rounded-[22px] sm:px-4 sm:py-3.5"
             >
               <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#ffe8d6] text-base sm:size-12 sm:rounded-2xl sm:text-2xl">
                 🛒
@@ -234,7 +234,7 @@
                 <p class="text-[11px] font-extrabold text-ink sm:text-[15px]">
                   Market List
                 </p>
-                <p class="mt-0.5 truncate text-[10px] font-medium text-muted sm:text-sm">
+                <p class="mt-0.5 text-[10px] font-medium leading-snug text-muted sm:text-sm">
                   Rice, pepper & plantain
                 </p>
               </div>
