@@ -2,16 +2,16 @@
   <section
     id="faq"
     ref="sectionRef"
-    class="scroll-mt-28 overflow-x-clip bg-white px-5 py-14 sm:px-6 sm:py-16 lg:py-20"
+    class="scroll-mt-28 bg-white px-4 py-12 pb-28 sm:px-6 sm:py-16 sm:pb-20 lg:px-8 lg:py-20"
   >
     <div class="relative mx-auto max-w-[1200px]">
       <!-- Soft food decorations -->
       <span
-        class="faq-float pointer-events-none absolute top-2 left-1 text-2xl opacity-50 sm:top-4 sm:left-4 sm:text-3xl"
+        class="faq-float pointer-events-none absolute top-0 left-0 text-xl opacity-40 sm:top-4 sm:left-4 sm:text-3xl sm:opacity-50"
         aria-hidden="true"
       >🍲</span>
       <span
-        class="faq-float-delay pointer-events-none absolute top-10 right-2 text-xl opacity-45 sm:right-8 sm:text-2xl"
+        class="faq-float-delay pointer-events-none absolute top-1 right-0 text-lg opacity-35 sm:top-10 sm:right-8 sm:text-2xl sm:opacity-45"
         aria-hidden="true"
       >🍌</span>
       <span
@@ -81,13 +81,13 @@
             <button
               :id="`faq-trigger-${item.id}`"
               type="button"
-              class="flex w-full items-start gap-3 px-4 py-4 text-left sm:gap-4 sm:px-5 sm:py-5"
+              class="flex min-h-14 w-full items-center gap-3 px-4 py-4 text-left sm:min-h-16 sm:gap-4 sm:px-5 sm:py-5"
               :aria-expanded="openId === item.id"
               :aria-controls="`faq-panel-${item.id}`"
               @click="toggle(item.id)"
               @keydown="onKeydown($event, index)"
             >
-              <span class="min-w-0 flex-1 text-[0.98rem] font-bold leading-snug text-ink sm:text-[1.05rem]">
+              <span class="min-w-0 flex-1 break-words text-[0.98rem] font-bold leading-snug text-ink sm:text-[1.05rem]">
                 {{ item.question }}
               </span>
               <span
@@ -129,7 +129,7 @@
           >
             <div class="min-h-0 overflow-hidden">
               <div class="border-t border-black/5 px-4 pt-0 pb-5 sm:px-5 sm:pb-6">
-                <p class="pt-4 text-[0.95rem] leading-relaxed text-muted sm:text-base">
+                <p class="pt-4 text-[0.95rem] leading-relaxed break-words text-muted sm:text-base">
                   <template v-if="item.waitlistLink">
                     Simply click the
                     <a
