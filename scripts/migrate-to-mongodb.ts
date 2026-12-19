@@ -6,7 +6,7 @@
  *
  * Requires:
  *   MONGODB_URI
- *   MONGODB_DB_NAME (optional, defaults to chopam)
+ *   MONGODB_DB_NAME (optional, defaults to chopam_local)
  *   DATABASE_URL (Postgres/Neon source — only needed if you have existing rows)
  *
  * Safety:
@@ -29,7 +29,7 @@ type SourceRow = {
 }
 
 const mongoUri = process.env.MONGODB_URI?.trim()
-const dbName = process.env.MONGODB_DB_NAME?.trim() || 'chopam'
+const dbName = process.env.MONGODB_DB_NAME?.trim() || 'chopam_local'
 const databaseUrl = process.env.DATABASE_URL?.trim()
 
 if (!mongoUri) {

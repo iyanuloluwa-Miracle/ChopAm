@@ -6,12 +6,12 @@
  *
  * Requires:
  *   MONGODB_URI
- *   MONGODB_DB_NAME (optional, defaults to chopam)
+ *   MONGODB_DB_NAME (optional, defaults to chopam_local)
  */
 import { MongoClient } from 'mongodb'
 
 const uri = process.env.MONGODB_URI?.trim()
-const dbName = process.env.MONGODB_DB_NAME?.trim() || 'chopam'
+const dbName = process.env.MONGODB_DB_NAME?.trim() || 'chopam_local'
 
 if (!uri) {
   console.error('Missing MONGODB_URI. Set it in .env before running this script.')

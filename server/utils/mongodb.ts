@@ -1,6 +1,7 @@
 import { MongoClient, type Db } from 'mongodb'
 
-const DEFAULT_DB_NAME = 'chopam'
+const PRODUCTION_DB_NAME = 'chopam'
+const LOCAL_DB_NAME = 'chopam_local'
 
 type MongoCache = {
   client: MongoClient | null
@@ -31,7 +32,13 @@ function getMongoUri() {
 }
 
 function getDbName() {
-  return process.env.MONGODB_DB_NAME?.trim() || DEFAULT_DB_NAME
+  const configured = process.env.MONGODB_DB_NAME?.trim()
+  if (configured) {
+    return configured
+  }
+
+  // Keep local development off the production database when the name is omitted.
+  return process.env.NODE_ENV === 'production' ? PRODUCTION_DB_NAME : LOCAL_DB_NAME
 }
 
 async function connectClient(): Promise<MongoClient> {
@@ -90,9 +97,11 @@ export async function getDb(): Promise<Db> {
 }
 
 let indexesReady: Promise<void> | null = null
+let indexesDbName = ''
 
 async function ensureWaitlistIndexes(db: Db) {
-  if (!indexesReady) {
+  if (!indexesReady || indexesDbName !== db.databaseName) {
+    indexesDbName = db.databaseName
     indexesReady = (async () => {
       try {
         await db.collection('waitlist').createIndexes([
@@ -102,6 +111,7 @@ async function ensureWaitlistIndexes(db: Db) {
       }
       catch (error) {
         indexesReady = null
+        indexesDbName = ''
         console.error('[mongodb] failed to ensure waitlist indexes', error)
         throw error
       }
@@ -118,9 +128,11 @@ export async function getWaitlistCollection() {
 }
 
 let contactIndexesReady: Promise<void> | null = null
+let contactIndexesDbName = ''
 
 async function ensureContactIndexes(db: Db) {
-  if (!contactIndexesReady) {
+  if (!contactIndexesReady || contactIndexesDbName !== db.databaseName) {
+    contactIndexesDbName = db.databaseName
     contactIndexesReady = (async () => {
       try {
         await db.collection('contact_messages').createIndexes([
@@ -130,6 +142,7 @@ async function ensureContactIndexes(db: Db) {
       }
       catch (error) {
         contactIndexesReady = null
+        contactIndexesDbName = ''
         console.error('[mongodb] failed to ensure contact indexes', error)
         throw error
       }
