@@ -5,17 +5,13 @@
   >
     <div class="relative mx-auto max-w-[1200px]">
       <div
-        class="relative overflow-hidden rounded-[2rem] border border-black/8 bg-white px-4 py-10 shadow-[0_12px_32px_rgba(0,0,0,0.06)] sm:rounded-[2.5rem] sm:px-8 sm:py-12 lg:px-14 lg:py-14"
+        class="relative overflow-clip rounded-[2rem] border border-black/8 bg-white px-4 py-10 shadow-[0_12px_32px_rgba(0,0,0,0.06)] sm:rounded-[2.5rem] sm:px-8 sm:py-12 lg:px-14 lg:py-14"
       >
-        <!-- Soft glows -->
-        <div class="pointer-events-none absolute -top-16 -left-10 size-48 rounded-full bg-white blur-3xl" aria-hidden="true" />
-        <div class="pointer-events-none absolute -right-10 -bottom-20 size-56 rounded-full bg-white blur-3xl" aria-hidden="true" />
-
         <!-- Edge decorations -->
-        <span class="pointer-events-none absolute top-5 left-5 text-2xl opacity-70 sm:top-8 sm:left-8 sm:text-3xl" aria-hidden="true">🍲</span>
-        <span class="pointer-events-none absolute top-8 right-6 text-xl opacity-60 sm:top-10 sm:right-12 sm:text-2xl" aria-hidden="true">🍌</span>
-        <span class="pointer-events-none absolute bottom-8 left-8 hidden text-2xl opacity-55 sm:block" aria-hidden="true">🍅</span>
-        <span class="pointer-events-none absolute right-8 bottom-10 text-xl opacity-55 sm:text-2xl" aria-hidden="true">🌶️</span>
+        <span class="pointer-events-none absolute top-8 left-8 text-2xl leading-none opacity-70 sm:top-9 sm:left-9 sm:text-3xl" aria-hidden="true">🍲</span>
+        <span class="pointer-events-none absolute top-9 right-8 text-xl leading-none opacity-60 sm:top-10 sm:right-12 sm:text-2xl" aria-hidden="true">🍌</span>
+        <span class="pointer-events-none absolute bottom-8 left-8 hidden text-2xl leading-none opacity-55 sm:block" aria-hidden="true">🍅</span>
+        <span class="pointer-events-none absolute right-8 bottom-10 text-xl leading-none opacity-55 sm:text-2xl" aria-hidden="true">🌶️</span>
         <span class="pointer-events-none absolute top-1/2 left-3 hidden -translate-y-1/2 text-xl opacity-40 lg:block" aria-hidden="true">🛒</span>
         <span class="pointer-events-none absolute top-[18%] right-[18%] text-brand/70" aria-hidden="true">✦</span>
         <span class="pointer-events-none absolute bottom-[22%] left-[20%] text-brand/50" aria-hidden="true">✧</span>
@@ -93,7 +89,7 @@
                 required
                 :disabled="submitting"
                 placeholder="Enter your email address"
-                class="h-14 w-full min-w-0 flex-1 rounded-full border border-black/10 bg-white px-5 text-base text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
+                class="h-14 w-full min-w-0 shrink-0 rounded-full border border-black/10 bg-white px-5 text-base text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70 md:flex-1"
                 :aria-invalid="Boolean(formError)"
                 :aria-describedby="formError ? 'waitlist-error' : 'waitlist-consent'"
                 @keydown.enter.prevent="onSubmit"
@@ -137,7 +133,7 @@
             </p>
 
             <p id="waitlist-consent" class="text-xs leading-relaxed text-muted/90 sm:text-sm">
-              By joining, you agree to receive ChopAm launch and early-access updates by email. You can unsubscribe anytime.
+              By joining, you agree to receive ChopAm launch and <span class="whitespace-nowrap">early-access</span> updates by email. You can unsubscribe anytime.
             </p>
 
             <p class="text-sm font-medium text-muted">
@@ -272,7 +268,7 @@ function animateCount(from: number, to: number) {
 
 function focusEmailInput() {
   nextTick(() => {
-    emailInput.value?.focus({ preventScroll: false })
+    emailInput.value?.focus({ preventScroll: true })
   })
 }
 
