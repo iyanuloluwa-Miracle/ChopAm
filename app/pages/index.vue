@@ -6,10 +6,10 @@
 
     <FeaturesSection />
 
+    <WaitlistSection />
+
     <FaqSection />
 
     <ContactSection />
-
-    <WaitlistSection />
   </div>
 </template>
