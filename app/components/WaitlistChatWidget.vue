@@ -1,5 +1,11 @@
 <template>
-  <div class="pointer-events-none fixed right-4 bottom-4 z-[60] flex flex-col items-end gap-2 sm:right-6 sm:bottom-6">
+  <div
+    class="pointer-events-none fixed z-[60] flex max-w-[calc(100vw-1.25rem)] flex-col items-end gap-2"
+    :style="{
+      right: 'max(0.75rem, env(safe-area-inset-right))',
+      bottom: 'max(0.75rem, env(safe-area-inset-bottom))',
+    }"
+  >
     <Transition
       enter-active-class="transition duration-300 ease-out"
       enter-from-class="translate-y-3 opacity-0"
@@ -8,50 +14,54 @@
       leave-from-class="translate-y-0 opacity-100"
       leave-to-class="translate-y-2 opacity-0"
     >
-      <button
+      <div
         v-if="visible && !minimized"
-        type="button"
-        class="pointer-events-auto w-[min(100vw-2rem,20rem)] rounded-2xl border border-black/5 bg-white p-3.5 text-left shadow-[0_14px_40px_rgba(40,20,0,0.14)]"
-        @click="scrollToWaitlist"
+        class="pointer-events-auto w-[min(calc(100vw-1.5rem),20rem)] rounded-2xl border border-black/5 bg-white p-3.5 text-left shadow-[0_14px_40px_rgba(40,20,0,0.14)]"
       >
         <div class="flex items-start gap-3">
-          <span class="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-[#FFF1D6] text-xl">
-            <img src="/chopam-logo.png" alt="" class="size-7 object-contain" width="28" height="28">
-            <span
-              v-if="hasFetched"
-              class="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-[#25D366] ring-2 ring-white"
-              :class="{ 'animate-pulse': hasFetched }"
-              aria-hidden="true"
-            />
-          </span>
+          <button
+            type="button"
+            class="flex min-w-0 flex-1 items-start gap-3 text-left"
+            @click="scrollToWaitlist"
+          >
+            <span class="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-[#FFF1D6] text-xl">
+              <img src="/chopam-logo.png" alt="" class="size-7 object-contain" width="28" height="28">
+              <span
+                v-if="hasFetched"
+                class="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-[#25D366] ring-2 ring-white"
+                :class="{ 'animate-pulse': hasFetched }"
+                aria-hidden="true"
+              />
+            </span>
 
-          <div class="min-w-0 flex-1">
-            <p class="text-sm font-bold text-ink">
-              🍲 {{ bubbleCountLine }}
-            </p>
-            <p class="mt-0.5 text-xs font-medium text-muted">
-              Make you no carry last 😋
-            </p>
-          </div>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-bold break-words text-ink">
+                🍲 {{ bubbleCountLine }}
+              </span>
+              <span class="mt-0.5 block text-xs font-medium text-muted">
+                Make you no carry last 😋
+              </span>
+            </span>
+          </button>
 
           <button
             type="button"
-            class="rounded-full p-1 text-muted transition hover:bg-black/5 hover:text-ink"
+            class="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-black/5 hover:text-ink"
             aria-label="Close waitlist notification"
-            @click.stop="dismiss"
+            @click="dismiss"
           >
             <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M4 4l8 8M12 4L4 12" stroke-linecap="round" />
             </svg>
           </button>
         </div>
-      </button>
+      </div>
     </Transition>
 
     <button
       v-if="visible && minimized"
       type="button"
-      class="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-black/5 bg-white px-3.5 py-2.5 text-sm font-bold text-ink shadow-[0_10px_28px_rgba(40,20,0,0.12)]"
+      class="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-black/5 bg-white px-3.5 py-2.5 text-sm font-bold text-ink shadow-[0_10px_28px_rgba(40,20,0,0.12)]"
       aria-label="Open waitlist notification"
       @click="minimized = false"
     >
