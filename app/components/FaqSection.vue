@@ -5,23 +5,6 @@
     class="scroll-mt-28 bg-white px-4 py-12 pb-28 sm:px-6 sm:py-16 sm:pb-20 lg:px-8 lg:py-20"
   >
     <div class="relative mx-auto max-w-[1200px]">
-      <!-- Soft food decorations -->
-      <span
-        class="faq-float pointer-events-none absolute top-0 left-0 text-xl opacity-40 sm:top-4 sm:left-4 sm:text-3xl sm:opacity-50"
-        aria-hidden="true"
-      >🍲</span>
-      <span
-        class="faq-float-delay pointer-events-none absolute top-1 right-0 text-lg opacity-35 sm:top-10 sm:right-8 sm:text-2xl sm:opacity-45"
-        aria-hidden="true"
-      >🍌</span>
-      <span
-        class="faq-float pointer-events-none absolute bottom-8 left-6 hidden text-2xl opacity-40 sm:block"
-        aria-hidden="true"
-      >🍅</span>
-      <span
-        class="faq-float-delay pointer-events-none absolute right-10 bottom-16 text-xl opacity-40 sm:text-2xl"
-        aria-hidden="true"
-      >🌶️</span>
       <span
         class="pointer-events-none absolute top-[28%] right-[8%] text-brand/50"
         aria-hidden="true"
@@ -222,30 +205,3 @@ onMounted(() => {
   onBeforeUnmount(() => observer.disconnect())
 })
 </script>
-
-<style scoped>
-.faq-float {
-  animation: faq-float 5.2s ease-in-out infinite;
-}
-
-.faq-float-delay {
-  animation: faq-float 6s ease-in-out 0.6s infinite;
-}
-
-@keyframes faq-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .faq-float,
-  .faq-float-delay {
-    animation: none;
-  }
-}
-</style>
