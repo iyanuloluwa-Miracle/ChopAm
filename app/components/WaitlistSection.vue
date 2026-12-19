@@ -8,8 +8,8 @@
         class="relative overflow-clip rounded-[2rem] border border-black/8 bg-white px-4 py-10 shadow-[0_12px_32px_rgba(0,0,0,0.06)] sm:rounded-[2.5rem] sm:px-8 sm:py-12 lg:px-14 lg:py-14"
       >
         <!-- Edge decorations -->
-        <span class="pointer-events-none absolute top-8 left-8 text-2xl leading-none opacity-70 sm:top-9 sm:left-9 sm:text-3xl" aria-hidden="true">🍲</span>
-        <span class="pointer-events-none absolute top-9 right-8 text-xl leading-none opacity-60 sm:top-10 sm:right-12 sm:text-2xl" aria-hidden="true">🍌</span>
+        <span class="pointer-events-none absolute top-3 left-3 text-2xl leading-none opacity-70 sm:top-9 sm:left-9 sm:text-3xl" aria-hidden="true">🍲</span>
+        <span class="pointer-events-none absolute top-4 right-3 text-xl leading-none opacity-60 sm:top-10 sm:right-12 sm:text-2xl" aria-hidden="true">🍌</span>
         <span class="pointer-events-none absolute bottom-8 left-8 hidden text-2xl leading-none opacity-55 sm:block" aria-hidden="true">🍅</span>
         <span class="pointer-events-none absolute right-8 bottom-10 text-xl leading-none opacity-55 sm:text-2xl" aria-hidden="true">🌶️</span>
         <span class="pointer-events-none absolute top-1/2 left-3 hidden -translate-y-1/2 text-xl opacity-40 lg:block" aria-hidden="true">🛒</span>
@@ -17,11 +17,15 @@
         <span class="pointer-events-none absolute bottom-[22%] left-[20%] text-brand/50" aria-hidden="true">✧</span>
 
         <div class="relative mx-auto max-w-2xl text-center">
-          <h2 class="font-display text-[clamp(1.85rem,4.5vw,3rem)] font-extrabold tracking-[-0.03em] text-ink text-balance">
-            Make We Plan Your Next Chop!
+          <h2 class="font-display mt-3 mb-8 flex justify-center px-3 text-[clamp(1.35rem,3.6vw,2.15rem)] font-extrabold tracking-[-0.02em] sm:mt-1 sm:mb-16">
+            <span class="inline-block max-w-full -rotate-[8deg] rounded-[1.75rem] bg-brand px-5 py-2.5 text-center leading-[1.15] text-white shadow-[0_8px_20px_rgba(255,166,0,0.35)] sm:rounded-full sm:px-7 sm:py-3">
+              Make We Plan
+              <br class="sm:hidden">
+              Your Next Chop!
+            </span>
           </h2>
 
-          <p class="mx-auto mt-4 max-w-xl text-[clamp(0.95rem,2vw,1.125rem)] leading-relaxed text-muted text-balance">
+          <p class="mx-auto mt-2 max-w-xl text-[clamp(0.95rem,2vw,1.125rem)] leading-relaxed text-muted text-balance">
             No more wondering wetin to cook or spending beyond your budget. Join the waitlist and be among the first to experience ChopAm.
           </p>
 
