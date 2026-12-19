@@ -1,11 +1,11 @@
 <template>
   <section
     id="join-waitlist"
-    class="scroll-mt-28 overflow-x-clip bg-white px-5 py-14 sm:px-6 sm:py-16 lg:py-20"
+    class="scroll-mt-28 bg-white px-4 py-12 pb-28 sm:px-6 sm:py-16 sm:pb-24 lg:px-8 lg:py-20"
   >
     <div class="relative mx-auto max-w-[1200px]">
       <div
-        class="relative overflow-hidden rounded-[2rem] border border-black/8 bg-white px-5 py-10 shadow-[0_12px_32px_rgba(0,0,0,0.06)] sm:rounded-[2.5rem] sm:px-8 sm:py-12 lg:px-14 lg:py-14"
+        class="relative overflow-hidden rounded-[2rem] border border-black/8 bg-white px-4 py-10 shadow-[0_12px_32px_rgba(0,0,0,0.06)] sm:rounded-[2.5rem] sm:px-8 sm:py-12 lg:px-14 lg:py-14"
       >
         <!-- Soft glows -->
         <div class="pointer-events-none absolute -top-16 -left-10 size-48 rounded-full bg-white blur-3xl" aria-hidden="true" />
@@ -80,7 +80,7 @@
             novalidate
             @submit.prevent="onSubmit"
           >
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+            <div class="flex flex-col gap-3 md:flex-row md:items-stretch">
               <label class="sr-only" for="waitlist-email">Email address</label>
               <input
                 id="waitlist-email"
@@ -93,7 +93,7 @@
                 required
                 :disabled="submitting"
                 placeholder="Enter your email address"
-                class="h-14 w-full flex-1 rounded-full border border-black/10 bg-white px-5 text-base text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
+                class="h-14 w-full min-w-0 flex-1 rounded-full border border-black/10 bg-white px-5 text-base text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
                 :aria-invalid="Boolean(formError)"
                 :aria-describedby="formError ? 'waitlist-error' : 'waitlist-consent'"
                 @keydown.enter.prevent="onSubmit"
@@ -112,7 +112,7 @@
 
               <button
                 type="submit"
-                class="hero-cta group inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-7 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] disabled:pointer-events-none disabled:opacity-70 sm:min-w-[12.5rem]"
+                class="hero-cta group inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-7 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] disabled:pointer-events-none disabled:opacity-70 md:w-auto md:min-w-[12.5rem]"
                 :disabled="submitting"
               >
                 <span
@@ -157,7 +157,7 @@
                 {{ avatar.emoji }}
               </span>
             </div>
-            <p class="text-sm font-semibold text-ink sm:text-base" aria-live="polite">
+            <p class="max-w-full px-2 text-center text-sm font-semibold break-words text-ink sm:text-base" aria-live="polite">
               <span class="inline-block tabular-nums transition-all duration-300">{{ animatedCountLabel }}</span>
             </p>
           </div>
