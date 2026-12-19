@@ -13,11 +13,7 @@
         class="min-w-0 transition duration-700 ease-out"
         :class="visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'"
       >
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1D6] px-3.5 py-1.5 text-sm font-bold text-ink ring-1 ring-brand/15">
-          💬 Contact Us
-        </span>
-
-        <h2 class="font-display mt-5 text-[clamp(1.85rem,4.5vw,2.75rem)] font-extrabold tracking-[-0.03em] text-ink text-balance">
+        <h2 class="font-display text-[clamp(1.85rem,4.5vw,2.75rem)] font-extrabold tracking-[-0.03em] text-ink text-balance">
           Oya, Let's Talk!
         </h2>
 

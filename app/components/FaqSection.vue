@@ -31,11 +31,7 @@
         class="relative mx-auto max-w-2xl text-center transition duration-700 ease-out"
         :class="visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'"
       >
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-sm font-bold text-ink shadow-sm ring-1 ring-brand/15">
-          🤔 Got Questions?
-        </span>
-
-        <h2 class="font-display mt-5 text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold tracking-[-0.02em] text-ink text-balance">
+        <h2 class="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold tracking-[-0.02em] text-ink text-balance">
           Frequently Asked
           <span class="relative inline-block">
             Questions

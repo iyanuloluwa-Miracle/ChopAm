@@ -17,11 +17,7 @@
         <span class="pointer-events-none absolute bottom-[22%] left-[20%] text-brand/50" aria-hidden="true">✧</span>
 
         <div class="relative mx-auto max-w-2xl text-center">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-sm font-bold text-ink shadow-sm ring-1 ring-brand/15">
-            🔥 Early Access
-          </span>
-
-          <h2 class="font-display mt-5 text-[clamp(1.85rem,4.5vw,3rem)] font-extrabold tracking-[-0.03em] text-ink text-balance">
+          <h2 class="font-display text-[clamp(1.85rem,4.5vw,3rem)] font-extrabold tracking-[-0.03em] text-ink text-balance">
             Make We Plan Your Next Chop!
           </h2>
 
