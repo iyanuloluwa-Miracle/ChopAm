@@ -2,7 +2,7 @@
   <section
     id="how-it-works"
     ref="sectionRef"
-    class="scroll-mt-28 overflow-x-clip bg-[#FFF9F0] px-5 py-14 sm:px-6 sm:py-16 lg:py-20"
+    class="scroll-mt-28 overflow-x-clip bg-white px-5 py-14 sm:px-6 sm:py-16 lg:py-20"
   >
     <div class="mx-auto max-w-[1200px]">
       <!-- Header -->

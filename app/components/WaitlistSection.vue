@@ -1,15 +1,15 @@
 <template>
   <section
     id="join-waitlist"
-    class="scroll-mt-28 overflow-x-clip px-5 py-14 sm:px-6 sm:py-16 lg:py-20"
+    class="scroll-mt-28 overflow-x-clip bg-white px-5 py-14 sm:px-6 sm:py-16 lg:py-20"
   >
     <div class="relative mx-auto max-w-[1200px]">
       <div
-        class="relative overflow-hidden rounded-[2rem] border border-brand/15 bg-gradient-to-br from-[#FFF7EB] via-[#FFE8C2] to-[#FFD59A] px-5 py-10 shadow-[0_18px_50px_rgba(255,166,0,0.18)] sm:rounded-[2.5rem] sm:px-8 sm:py-12 lg:px-14 lg:py-14"
+        class="relative overflow-hidden rounded-[2rem] border border-black/8 bg-white px-5 py-10 shadow-[0_12px_32px_rgba(0,0,0,0.06)] sm:rounded-[2.5rem] sm:px-8 sm:py-12 lg:px-14 lg:py-14"
       >
         <!-- Soft glows -->
-        <div class="pointer-events-none absolute -top-16 -left-10 size-48 rounded-full bg-white/50 blur-3xl" aria-hidden="true" />
-        <div class="pointer-events-none absolute -right-10 -bottom-20 size-56 rounded-full bg-brand/25 blur-3xl" aria-hidden="true" />
+        <div class="pointer-events-none absolute -top-16 -left-10 size-48 rounded-full bg-white blur-3xl" aria-hidden="true" />
+        <div class="pointer-events-none absolute -right-10 -bottom-20 size-56 rounded-full bg-white blur-3xl" aria-hidden="true" />
 
         <!-- Edge decorations -->
         <span class="pointer-events-none absolute top-5 left-5 text-2xl opacity-70 sm:top-8 sm:left-8 sm:text-3xl" aria-hidden="true">🍲</span>

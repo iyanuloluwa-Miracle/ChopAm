@@ -56,7 +56,7 @@
               :href="link.href"
               :target="link.external ? '_blank' : undefined"
               :rel="link.external ? 'noopener noreferrer' : undefined"
-              class="inline-flex items-center gap-2 rounded-full border border-black/8 bg-[#FFF9F0] px-3.5 py-2 text-sm font-semibold text-ink transition hover:border-brand/40 hover:bg-[#FFF1D6]"
+              class="inline-flex items-center gap-2 rounded-full border border-black/8 bg-white px-3.5 py-2 text-sm font-semibold text-ink transition hover:border-brand/40 hover:bg-[#FFF1D6]"
             >
               <span
                 class="inline-flex size-8 items-center justify-center rounded-full bg-white text-brand shadow-sm ring-1 ring-brand/15"
@@ -160,7 +160,7 @@
                 required
                 :disabled="submitting"
                 placeholder="Enter your full name"
-                class="h-12 w-full rounded-2xl border border-black/10 bg-[#FFFCF8] px-4 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
+                class="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
                 :aria-invalid="Boolean(errors.fullName)"
                 :aria-describedby="errors.fullName ? 'contact-name-error' : undefined"
               >
@@ -188,7 +188,7 @@
                 required
                 :disabled="submitting"
                 placeholder="Enter your email address"
-                class="h-12 w-full rounded-2xl border border-black/10 bg-[#FFFCF8] px-4 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
+                class="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
                 :aria-invalid="Boolean(errors.email)"
                 :aria-describedby="errors.email ? 'contact-email-error' : undefined"
               >
@@ -212,7 +212,7 @@
                 name="subject"
                 required
                 :disabled="submitting"
-                class="h-12 w-full appearance-none rounded-2xl border border-black/10 bg-[#FFFCF8] bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat px-4 pr-10 text-base text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
+                class="h-12 w-full appearance-none rounded-2xl border border-black/10 bg-white bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat px-4 pr-10 text-base text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
                 style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 24 24%22 stroke=%22%235c5c5c%22%3E%3Cpath stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22 d=%22M19 9l-7 7-7-7%22/%3E%3C/svg%3E')"
                 :aria-invalid="Boolean(errors.subject)"
               >
@@ -260,7 +260,7 @@
                 rows="5"
                 :maxlength="MESSAGE_MAX_LENGTH"
                 placeholder="Tell us how we can help..."
-                class="min-h-[140px] w-full resize-y rounded-2xl border border-black/10 bg-[#FFFCF8] px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
+                class="min-h-[140px] w-full resize-y rounded-2xl border border-black/10 bg-white px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70"
                 :aria-invalid="Boolean(errors.message)"
                 :aria-describedby="errors.message ? 'contact-message-error' : 'contact-privacy'"
               />

@@ -10,7 +10,9 @@
   --color-muted: #5c5c5c;
 }
 
-html {
+html,
+body {
+  background-color: #fff;
   scroll-behavior: smooth;
 }
 
