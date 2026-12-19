@@ -127,26 +127,6 @@
           </div>
         </div>
       </div>
-
-      <div
-        class="relative mx-auto mt-12 max-w-md text-center transition duration-700 ease-out"
-        :class="visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'"
-      >
-        <p class="font-display text-lg font-extrabold text-ink sm:text-xl">
-          Still get question? 👀
-        </p>
-        <p class="mt-2 text-muted">
-          We'd love to hear from you.
-        </p>
-        <a
-          href="#contact-us"
-          class="mt-5 inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-brand px-6 text-base font-bold text-white shadow-[0_10px_24px_rgba(255,166,0,0.35)] transition hover:-translate-y-0.5 hover:bg-brand-deep"
-          @click.prevent="scrollToContact"
-        >
-          Contact Us
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
     </div>
   </section>
 </template>
@@ -164,10 +144,6 @@ function toggle(id: string) {
 
 function scrollToWaitlist() {
   document.getElementById('join-waitlist')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
-function scrollToContact() {
-  document.getElementById('contact-us')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 function onKeydown(event: KeyboardEvent, index: number) {
