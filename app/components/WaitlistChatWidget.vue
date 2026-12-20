@@ -15,7 +15,7 @@
       leave-to-class="translate-y-2 opacity-0"
     >
       <div
-        v-if="visible && !minimized"
+        v-if="visible && !minimized && !waitlistInView"
         class="pointer-events-auto w-[min(calc(100vw-1.5rem),20rem)] rounded-2xl border border-black/5 bg-white p-3.5 text-left shadow-[0_14px_40px_rgba(40,20,0,0.14)]"
       >
         <div class="flex items-start gap-3">
@@ -59,7 +59,7 @@
     </Transition>
 
     <button
-      v-if="visible && minimized"
+      v-if="visible && minimized && !waitlistInView"
       type="button"
       class="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-black/5 bg-white px-3.5 py-2.5 text-sm font-bold text-ink shadow-[0_10px_28px_rgba(40,20,0,0.12)]"
       aria-label="Open waitlist notification"
@@ -76,7 +76,21 @@ const { count, formatCount, fetchCount, hasFetched, startPolling } = useWaitlist
 
 const visible = ref(false)
 const minimized = ref(false)
+const waitlistInView = ref(false)
 const dismissed = useState('waitlist-chat-dismissed', () => false)
+let waitlistObserver: IntersectionObserver | null = null
+
+function updateWaitlistInView() {
+  if (!import.meta.client) return
+  const waitlist = document.getElementById('join-waitlist')
+  if (!waitlist) {
+    waitlistInView.value = false
+    return
+  }
+
+  const rect = waitlist.getBoundingClientRect()
+  waitlistInView.value = rect.top < window.innerHeight - 24 && rect.bottom > 96
+}
 
 const bubbleCountLine = computed(() => {
   if (!hasFetched.value || count.value === 0) {
@@ -108,11 +122,35 @@ onMounted(async () => {
     minimized.value = true
   }
 
+  updateWaitlistInView()
+  window.addEventListener('scroll', updateWaitlistInView, { passive: true })
+  window.addEventListener('resize', updateWaitlistInView)
+
+  const waitlist = document.getElementById('join-waitlist')
+  if (waitlist && 'IntersectionObserver' in window) {
+    waitlistObserver = new IntersectionObserver(
+      () => {
+        updateWaitlistInView()
+      },
+      { threshold: [0, 0.1, 0.25, 0.5] },
+    )
+    waitlistObserver.observe(waitlist)
+  }
+
   await fetchCount()
   startPolling()
 
   window.setTimeout(() => {
     visible.value = true
+    updateWaitlistInView()
   }, 2800)
 })
-</script>
+
+onBeforeUnmount(() => {
+  waitlistObserver?.disconnect()
+  waitlistObserver = null
+  if (import.meta.client) {
+    window.removeEventListener('scroll', updateWaitlistInView)
+    window.removeEventListener('resize', updateWaitlistInView)
+  }
+})</script>
