@@ -1,20 +1,13 @@
+import { WAITLIST_CODES, type WaitlistSuccessResponse } from '../../shared/waitlist'
+
 export type WaitlistCountResponse = {
   success?: boolean
   total: number
-  /** @deprecated Prefer `total` — kept for transitional responses */
-  count?: number
-}
-
-export type WaitlistSignupResponse = {
-  success: boolean
-  alreadyRegistered?: boolean
-  total: number
-  message: string
-  /** @deprecated Prefer `total` — kept for transitional responses */
   count?: number
 }
 
 const POLL_MS = 30_000
+const SIGNUP_TIMEOUT_MS = 12_000
 
 function readTotal(data: { total?: number, count?: number }) {
   const value = typeof data.total === 'number' ? data.total : data.count
@@ -27,34 +20,41 @@ export function useWaitlist() {
   const countError = useState<string | null>('waitlist-count-error', () => null)
   const hasFetched = useState<boolean>('waitlist-count-fetched', () => false)
   const polling = useState<boolean>('waitlist-polling', () => false)
+  const countRequest = useState<Promise<void> | null>('waitlist-count-request', () => null)
 
   async function fetchCount() {
+    if (countRequest.value) {
+      return countRequest.value
+    }
+
     loadingCount.value = true
     countError.value = null
 
-    try {
-      const data = await $fetch<WaitlistCountResponse>('/api/waitlist/count')
-      count.value = readTotal(data)
-      hasFetched.value = true
-    }
-    catch (error: unknown) {
-      const err = error as { statusCode?: number, data?: { statusMessage?: string, statusCode?: number } }
-      const message = String(err?.data?.statusMessage || '')
-      const statusCode = err?.statusCode || err?.data?.statusCode
-
-      // Treat missing DB as zero signups for UI social proof
-      if (statusCode === 503 || /MONGODB_URI|DATABASE_URL|not configured/i.test(message)) {
-        count.value = 0
+    countRequest.value = (async () => {
+      try {
+        const data = await $fetch<WaitlistCountResponse>('/api/waitlist/count')
+        count.value = readTotal(data)
         hasFetched.value = true
-        countError.value = message || 'Database is not configured.'
-        return
       }
+      catch (error: unknown) {
+        const err = error as { statusCode?: number, data?: { statusMessage?: string, statusCode?: number } }
+        const message = String(err?.data?.statusMessage || '')
+        const statusCode = err?.statusCode || err?.data?.statusCode
 
-      countError.value = message || 'Unable to load waitlist count.'
-    }
-    finally {
-      loadingCount.value = false
-    }
+        if (!hasFetched.value && (statusCode === 503 || /MONGODB_URI|DATABASE_URL|not configured/i.test(message))) {
+          count.value = 0
+          hasFetched.value = true
+        }
+
+        countError.value = message || 'Unable to load waitlist count.'
+      }
+      finally {
+        loadingCount.value = false
+        countRequest.value = null
+      }
+    })()
+
+    return countRequest.value
   }
 
   function setCount(next: number) {
@@ -74,7 +74,6 @@ export function useWaitlist() {
       void fetchCount()
     }, POLL_MS)
 
-    // Store timer id on window for HMR-safe cleanup in this tab
     ;(window as Window & { __chopamWaitlistPoll?: number }).__chopamWaitlistPoll = timer
   }
 
@@ -93,8 +92,9 @@ export function useWaitlist() {
     consent: boolean
     source?: string
   }) {
-    const data = await $fetch<WaitlistSignupResponse>('/api/waitlist', {
+    const data = await $fetch<WaitlistSuccessResponse>('/api/waitlist', {
       method: 'POST',
+      timeout: SIGNUP_TIMEOUT_MS,
       body: {
         email: payload.email,
         consent: payload.consent,
@@ -103,7 +103,10 @@ export function useWaitlist() {
       },
     })
 
-    setCount(readTotal(data))
+    if (typeof data?.total === 'number') {
+      setCount(readTotal(data))
+    }
+
     return data
   }
 
@@ -118,5 +121,6 @@ export function useWaitlist() {
     joinWaitlist,
     startPolling,
     stopPolling,
+    codes: WAITLIST_CODES,
   }
 }
