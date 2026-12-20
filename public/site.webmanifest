@@ -1,0 +1,21 @@
+{
+  "name": "ChopAm",
+  "short_name": "ChopAm",
+  "description": "Plan Nigerian meals around your weekly budget and household size. Create a personalised market list with ChopAm. Join the waitlist for early access.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffa600",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
