@@ -1,10 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <g clip-path="url(#clip0_chopam_heart)">
-    <path d="M8 1.314C12.438 -3.248 23.534 4.735 8 15C-7.534 4.736 3.562 -3.248 8 1.314Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFA600"/>
-  </g>
-  <defs>
-    <clipPath id="clip0_chopam_heart">
-      <rect width="16" height="16" fill="white"/>
-    </clipPath>
-  </defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" overflow="visible" preserveAspectRatio="none" style="display:block" viewBox="0 0 16 16"><g clip-path="url(#clip0_chopam_heart)"><path fill="#FFA600" fill-rule="evenodd" d="M8 1.314C12.438 -3.248 23.534 4.735 8 15C-7.534 4.736 3.562 -3.248 8 1.314Z" clip-rule="evenodd"/></g><defs><clipPath id="clip0_chopam_heart"><rect width="16" height="16" fill="#fff"/></clipPath></defs></svg>
