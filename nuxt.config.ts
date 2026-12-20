@@ -11,7 +11,7 @@ export default defineNuxtConfig({
     public: {
       // Optional public contact channels — leave blank to hide from the UI
       contactEmail: '',
-      contactWhatsapp: '',
+      contactWhatsapp: '2349016470826',
       contactInstagram: '',
       contactTwitter: '',
       contactTiktok: '',
