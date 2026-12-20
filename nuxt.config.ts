@@ -19,6 +19,7 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
+      title: 'ChopAm | Nigerian Meal Planner & Budget-Friendly Recipes',
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
