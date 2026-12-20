@@ -1,6 +1,7 @@
 import { getWaitlistCollection } from '../utils/mongodb'
 import { checkRateLimit, isValidEmail, normalizeEmail } from '../utils/waitlist'
 import type { WaitlistInsert } from '../types/waitlist'
+import { WAITLIST_CODES } from '../../shared/waitlist'
 
 function isDuplicateKeyError(error: unknown) {
   if (!error || typeof error !== 'object') return false
@@ -8,6 +9,15 @@ function isDuplicateKeyError(error: unknown) {
   if (code === 11000) return true
   const message = error instanceof Error ? error.message : String(error)
   return /duplicate key|E11000/i.test(message)
+}
+
+function fail(event: Parameters<typeof setResponseStatus>[0], statusCode: number, code: string, message: string) {
+  setResponseStatus(event, statusCode)
+  return {
+    success: false as const,
+    code,
+    message,
+  }
 }
 
 async function getTotalRegistrations() {
@@ -20,10 +30,8 @@ export default defineEventHandler(async (event) => {
   const limited = checkRateLimit(`waitlist:post:${ip}`)
 
   if (!limited.ok) {
-    throw createError({
-      statusCode: 429,
-      statusMessage: 'Too many requests. Please try again shortly.',
-    })
+    setResponseHeader(event, 'Retry-After', String(Math.ceil((limited.retryAfterMs || 60_000) / 1000)))
+    return fail(event, 429, WAITLIST_CODES.RATE_LIMITED, 'Easy there! Please wait a moment before trying again.')
   }
 
   const body = await readBody<{
@@ -38,26 +46,24 @@ export default defineEventHandler(async (event) => {
     const total = await getTotalRegistrations()
     return {
       success: true,
-      message: 'You don enter! 🎉',
+      code: WAITLIST_CODES.JOINED,
       total,
-      alreadyRegistered: false,
     }
   }
 
   if (!body?.consent) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: 'Consent is required to join the waitlist.',
-    })
+    return fail(event, 400, WAITLIST_CODES.CONSENT_REQUIRED, 'Consent is required to join the waitlist.')
   }
 
-  const email = normalizeEmail(body.email || '')
+  const rawEmail = typeof body.email === 'string' ? body.email : ''
+  const email = normalizeEmail(rawEmail)
+
+  if (!email) {
+    return fail(event, 400, WAITLIST_CODES.EMPTY_EMAIL, 'Please enter your email address.')
+  }
 
   if (!isValidEmail(email)) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: 'Please enter a valid email address.',
-    })
+    return fail(event, 400, WAITLIST_CODES.INVALID_EMAIL, 'Please enter a valid email address.')
   }
 
   const signupSource = (body.source || 'landing_page').slice(0, 64)
@@ -85,32 +91,28 @@ export default defineEventHandler(async (event) => {
 
     return {
       success: true,
-      message: alreadyRegistered
-        ? 'You are already on the ChopAm waitlist. We will keep you posted!'
-        : 'You don enter! 🎉',
+      code: alreadyRegistered ? WAITLIST_CODES.ALREADY_REGISTERED : WAITLIST_CODES.JOINED,
       total,
-      alreadyRegistered,
     }
   }
   catch (error: unknown) {
-    if (error && typeof error === 'object' && 'statusCode' in error) {
-      throw error
-    }
-
     if (isDuplicateKeyError(error)) {
       const total = await getTotalRegistrations()
       return {
         success: true,
-        message: 'You are already on the ChopAm waitlist. We will keep you posted!',
+        code: WAITLIST_CODES.ALREADY_REGISTERED,
         total,
-        alreadyRegistered: true,
+      }
+    }
+
+    if (error && typeof error === 'object' && 'statusCode' in error) {
+      const statusCode = Number((error as { statusCode?: number }).statusCode) || 500
+      if (statusCode === 503) {
+        return fail(event, 503, WAITLIST_CODES.SERVER_ERROR, 'Something went wrong on our end. Please try again shortly.')
       }
     }
 
     console.error('[waitlist] signup failed', error)
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Something went wrong. Please try again.',
-    })
+    return fail(event, 500, WAITLIST_CODES.SERVER_ERROR, 'Something went wrong on our end. Please try again shortly.')
   }
 })
