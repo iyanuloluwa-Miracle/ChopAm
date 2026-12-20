@@ -29,117 +29,179 @@
             No more wondering wetin to cook or spending beyond your budget. Join the waitlist and be among the first to experience ChopAm.
           </p>
 
-          <!-- Success -->
-          <div
-            v-if="status === 'success'"
-            class="relative mt-8 rounded-3xl bg-white/90 px-5 py-8 shadow-[0_10px_30px_rgba(40,20,0,0.08)] ring-1 ring-brand/10 sm:px-8"
-            role="status"
-            aria-live="polite"
-          >
+          <Transition name="waitlist-state" mode="out-in">
+            <!-- Success -->
             <div
-              v-if="showConfetti"
-              class="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
-              aria-hidden="true"
+              v-if="status === 'success'"
+              key="success"
+              class="relative mt-8 rounded-3xl bg-white/90 px-5 py-8 shadow-[0_10px_30px_rgba(40,20,0,0.08)] ring-1 ring-brand/10 sm:px-8"
+              role="status"
+              aria-live="polite"
             >
-              <span
-                v-for="piece in confettiPieces"
-                :key="piece.id"
-                class="waitlist-confetti absolute top-0 size-2 rounded-sm"
-                :style="piece.style"
-              />
-            </div>
-
-            <h3 class="font-display text-2xl font-extrabold text-ink sm:text-3xl">
-              You don enter! 🎉
-            </h3>
-            <p class="mx-auto mt-3 max-w-md text-muted leading-relaxed">
-              Welcome to the ChopAm family! We'll let you know as soon as we're ready. Get ready to chop better and spend smarter.
-            </p>
-            <p class="mt-4 text-sm font-semibold text-brand">
-              {{ socialProofLine }}
-            </p>
-
-            <a
-              :href="whatsappShareUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-base font-bold text-white shadow-[0_10px_24px_rgba(37,211,102,0.35)] transition hover:-translate-y-0.5 hover:brightness-105"
-            >
-              Invite Your Friends
-            </a>
-          </div>
-
-          <!-- Form -->
-          <form
-            v-else
-            class="mt-8 space-y-4"
-            novalidate
-            @submit.prevent="onSubmit"
-          >
-            <div class="flex flex-col gap-3 md:flex-row md:items-stretch">
-              <label class="sr-only" for="waitlist-email">Email address</label>
-              <input
-                id="waitlist-email"
-                ref="emailInput"
-                v-model="email"
-                type="email"
-                name="email"
-                autocomplete="email"
-                inputmode="email"
-                required
-                :disabled="submitting"
-                placeholder="Enter your email address"
-                class="h-14 w-full min-w-0 shrink-0 rounded-full border border-black/10 bg-white px-5 text-base text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70 md:flex-1"
-                :aria-invalid="Boolean(formError)"
-                :aria-describedby="formError ? 'waitlist-error' : 'waitlist-consent'"
-                @keydown.enter.prevent="onSubmit"
-              >
-
-              <!-- Honeypot -->
-              <input
-                v-model="honeypot"
-                type="text"
-                name="website"
-                tabindex="-1"
-                autocomplete="off"
-                class="absolute -left-[9999px] h-0 w-0 opacity-0"
+              <div
+                v-if="showConfetti"
+                class="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
                 aria-hidden="true"
               >
-
-              <button
-                type="submit"
-                class="hero-cta group inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-7 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] disabled:pointer-events-none disabled:opacity-70 md:w-auto md:min-w-[12.5rem]"
-                :disabled="submitting"
-              >
                 <span
-                  v-if="submitting"
-                  class="size-5 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                  aria-hidden="true"
+                  v-for="piece in confettiPieces"
+                  :key="piece.id"
+                  class="waitlist-confetti absolute top-0 size-2 rounded-sm"
+                  :style="piece.style"
                 />
-                <template v-else>
-                  Join the waitlist
-                  <span class="hero-cta-arrow inline-block transition-transform duration-300" aria-hidden="true">→</span>
-                </template>
+              </div>
+
+              <div class="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-[#E8F8EF] text-[#1F9D57] ring-4 ring-[#E8F8EF]/80">
+                <svg class="waitlist-check size-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12.5 9.5 17 19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <h3 class="font-display text-2xl font-extrabold text-ink sm:text-3xl">
+                You Don Enter! 🎉
+              </h3>
+              <p class="mx-auto mt-3 max-w-md text-muted leading-relaxed">
+                Welcome to the ChopAm family! We'll let you know as soon as we're ready. Get ready to chop better and spend smarter.
+              </p>
+              <p class="mt-4 text-sm font-semibold text-brand">
+                {{ successCountLine }}
+              </p>
+
+              <div class="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+                <a
+                  :href="whatsappShareUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-base font-bold text-white shadow-[0_10px_24px_rgba(37,211,102,0.35)] transition hover:-translate-y-0.5 hover:brightness-105"
+                >
+                  Invite Your Friends
+                </a>
+                <button
+                  type="button"
+                  class="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white px-6 text-base font-bold text-ink transition hover:border-brand/40 hover:bg-[#FFF1D6]"
+                  @click="copyShareLink"
+                >
+                  {{ copyLabel }}
+                </button>
+              </div>
+            </div>
+
+            <!-- Duplicate -->
+            <div
+              v-else-if="status === 'duplicate'"
+              key="duplicate"
+              class="relative mt-8 rounded-3xl bg-[#FFF6E0] px-5 py-8 shadow-[0_10px_30px_rgba(40,20,0,0.08)] ring-1 ring-brand/20 sm:px-8"
+              role="status"
+              aria-live="polite"
+            >
+              <div class="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-white text-2xl shadow-sm">
+                😄
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-ink sm:text-3xl">
+                You don join already! 😄
+              </h3>
+              <p class="mx-auto mt-3 max-w-md text-muted leading-relaxed">
+                Your spot is already secured. We'll let you know as soon as ChopAm is ready.
+              </p>
+              <button
+                type="button"
+                class="mt-6 inline-flex h-12 items-center justify-center rounded-full border border-brand/30 bg-white px-6 text-base font-bold text-ink transition hover:bg-[#FFF1D6]"
+                @click="resetToIdle"
+              >
+                Use another email
               </button>
             </div>
 
-            <p
-              v-if="formError"
-              id="waitlist-error"
-              class="text-sm font-medium text-red-600"
-              role="alert"
+            <!-- Form: idle, loading, error -->
+            <form
+              v-else
+              key="form"
+              class="mt-8 space-y-4"
+              novalidate
+              :aria-busy="status === 'loading'"
+              @submit.prevent="onSubmit"
             >
-              {{ formError }}
-            </p>
+              <div class="flex flex-col gap-3 md:flex-row md:items-stretch">
+                <label class="sr-only" for="waitlist-email">Email address</label>
+                <input
+                  id="waitlist-email"
+                  ref="emailInput"
+                  v-model="email"
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  required
+                  :disabled="status === 'loading'"
+                  placeholder="Enter your email address"
+                  class="h-14 w-full min-w-0 shrink-0 rounded-full border border-black/10 bg-white px-5 text-base text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 disabled:opacity-70 md:flex-1"
+                  :aria-invalid="status === 'error'"
+                  :aria-describedby="describedBy"
+                  @input="onEmailInput"
+                  @keydown.enter.prevent="onSubmit"
+                >
 
-            <p id="waitlist-consent" class="text-xs leading-relaxed text-muted/90 sm:text-sm">
-              By joining, you agree to receive ChopAm launch and <span class="whitespace-nowrap">early-access</span> updates by email. You can unsubscribe anytime.
-            </p>
+                <!-- Honeypot -->
+                <input
+                  v-model="honeypot"
+                  type="text"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+                  class="absolute -left-[9999px] h-0 w-0 opacity-0"
+                  aria-hidden="true"
+                >
 
-            <p class="text-sm font-medium text-muted">
-              No spam, just good food and exciting updates. 💛
-            </p>
-          </form>
+                <button
+                  type="submit"
+                  class="hero-cta group inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-7 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] disabled:pointer-events-none disabled:opacity-70 md:w-auto md:min-w-[13.5rem]"
+                  :disabled="status === 'loading'"
+                >
+                  <span
+                    v-if="status === 'loading'"
+                    class="size-5 shrink-0 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                    aria-hidden="true"
+                  />
+                  <template v-if="status === 'loading'">
+                    Adding you...
+                  </template>
+                  <template v-else>
+                    Join the waitlist
+                    <span class="hero-cta-arrow inline-block transition-transform duration-300" aria-hidden="true">→</span>
+                  </template>
+                </button>
+              </div>
+
+              <p
+                v-if="status === 'loading'"
+                class="text-sm font-medium text-muted"
+                role="status"
+                aria-live="polite"
+              >
+                Hold on, we dey save your spot! 🍲
+              </p>
+
+              <div
+                v-if="status === 'error' && formError"
+                id="waitlist-error"
+                class="waitlist-error mx-auto flex max-w-xl items-start gap-2 rounded-2xl bg-red-50 px-4 py-3 text-left text-sm font-medium text-red-700"
+                role="alert"
+              >
+                <svg class="mt-0.5 size-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.72-1.36 3.485 0l6.518 11.59c.75 1.334-.213 2.986-1.742 2.986H3.48c-1.53 0-2.492-1.652-1.743-2.986L8.257 3.1zM11 14a1 1 0 1 0-2 0 1 1 0 0 0 2 0zm-1-2a1 1 0 0 1-1-1V8a1 1 0 1 1 2 0v3a1 1 0 0 1-1 1z" clip-rule="evenodd" />
+                </svg>
+                <span class="min-w-0 break-words">{{ formError }}</span>
+              </div>
+
+              <p id="waitlist-consent" class="text-xs leading-relaxed text-muted/90 sm:text-sm">
+                By joining, you agree to receive ChopAm launch and <span class="whitespace-nowrap">early-access</span> updates by email. You can unsubscribe anytime.
+              </p>
+
+              <p class="text-sm font-medium text-muted">
+                No spam, just good food and exciting updates. 💛
+              </p>
+            </form>
+          </Transition>
 
           <!-- Live counter -->
           <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -167,6 +229,14 @@
 <script setup lang="ts">
 import { Avatar, Style } from '@dicebear/core'
 import avataaars from '@dicebear/styles/avataaars.json'
+import { WAITLIST_CODES } from '../../shared/waitlist'
+
+type WaitlistStatus =
+  | 'idle'
+  | 'loading'
+  | 'error'
+  | 'duplicate'
+  | 'success'
 
 const avatarStyle = new Style(avataaars)
 
@@ -206,12 +276,14 @@ const {
 
 const email = ref('')
 const honeypot = ref('')
-const submitting = ref(false)
 const formError = ref('')
-const status = ref<'idle' | 'success'>('idle')
+const status = ref<WaitlistStatus>('idle')
 const emailInput = ref<HTMLInputElement | null>(null)
 const showConfetti = ref(false)
 const displayCount = ref(0)
+const copyLabel = ref('Copy Link')
+let copyTimer: ReturnType<typeof setTimeout> | null = null
+let confettiTimer: ReturnType<typeof setTimeout> | null = null
 
 const confettiPieces = Array.from({ length: 18 }, (_, id) => ({
   id,
@@ -223,27 +295,26 @@ const confettiPieces = Array.from({ length: 18 }, (_, id) => ({
   },
 }))
 
-const siteUrl = computed(() => {
-  if (import.meta.client) return window.location.origin
-  return 'https://chopam.app'
-})
+const shareUrl = SITE_URL
 
 const whatsappShareUrl = computed(() => {
-  const text = `I just joined the ChopAm waitlist! 🍲\nPlan your meals, manage your food budget and know exactly wetin to buy for market.\n\nJoin me here: ${siteUrl.value}`
+  const text = `I just joined the ChopAm waitlist! 🍲\n\nNo more wondering wetin to cook every week.\n\nPlan your meals, manage your food budget and get your market list in one place.\n\nJoin me here:\n${shareUrl}`
   return `https://wa.me/?text=${encodeURIComponent(text)}`
 })
 
-const socialProofLine = computed(() => {
-  if (!hasFetched.value && count.value === 0) {
-    return 'Be the first to join the ChopAm family! 💛'
-  }
-  if (count.value === 0) {
-    return 'Be the first to join the ChopAm family! 💛'
+const describedBy = computed(() => {
+  if (status.value === 'error') return 'waitlist-error'
+  return 'waitlist-consent'
+})
+
+const successCountLine = computed(() => {
+  if (count.value <= 0) {
+    return 'You\'re now part of the ChopAm waitlist!'
   }
   if (count.value === 1) {
-    return '1 person don join already! 🎉'
+    return 'You\'re now part of 1 person waiting for ChopAm!'
   }
-  return `${formatCount(count.value)} people don join already! 🎉`
+  return `You're now part of ${formatCount(count.value)} people waiting for ChopAm!`
 })
 
 const animatedCountLabel = computed(() => {
@@ -302,7 +373,110 @@ function onHashFocus() {
   }
 }
 
+function onEmailInput() {
+  if (status.value === 'error') {
+    formError.value = ''
+    status.value = 'idle'
+  }
+}
+
+function resetToIdle() {
+  email.value = ''
+  formError.value = ''
+  status.value = 'idle'
+  focusEmailInput()
+}
+
+function readErrorPayload(error: unknown) {
+  const err = error as {
+    statusCode?: number
+    status?: number
+    name?: string
+    message?: string
+    data?: {
+      code?: string
+      message?: string
+      statusCode?: number
+      statusMessage?: string
+      data?: { code?: string, message?: string }
+    }
+  }
+
+  const nested = err?.data?.data
+  return {
+    statusCode: err?.statusCode || err?.status || err?.data?.statusCode,
+    code: nested?.code || err?.data?.code,
+    message: nested?.message || err?.data?.message || err?.data?.statusMessage || err?.message || '',
+    name: err?.name || '',
+  }
+}
+
+function mapSubmitError(error: unknown) {
+  const payload = readErrorPayload(error)
+  const code = payload.code
+  const statusCode = payload.statusCode
+  const message = payload.message
+
+  if (code === WAITLIST_CODES.EMPTY_EMAIL) {
+    return 'Please enter your email address.'
+  }
+  if (code === WAITLIST_CODES.INVALID_EMAIL || /valid email/i.test(message)) {
+    return 'That email no look correct. Please check am again.'
+  }
+  if (code === WAITLIST_CODES.RATE_LIMITED || statusCode === 429) {
+    return 'Easy there! Please wait a moment before trying again.'
+  }
+  if (payload.name === 'TimeoutError' || /timeout|aborted/i.test(message)) {
+    return 'That took longer than expected. Please try again.'
+  }
+  if (!statusCode || /network|fetch|offline/i.test(message)) {
+    return 'Looks like your connection dropped. Please try again.'
+  }
+  return 'Something went wrong on our end. Please try again shortly.'
+}
+
+async function copyShareLink() {
+  const markCopied = () => {
+    copyLabel.value = 'Link copied! ✓'
+    if (copyTimer) clearTimeout(copyTimer)
+    copyTimer = setTimeout(() => {
+      copyLabel.value = 'Copy Link'
+    }, 1800)
+  }
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(shareUrl)
+      markCopied()
+      return
+    }
+  }
+  catch {
+    // Clipboard API can be blocked; fall through to a temporary textarea.
+  }
+
+  try {
+    const textarea = document.createElement('textarea')
+    textarea.value = shareUrl
+    textarea.setAttribute('readonly', '')
+    textarea.style.position = 'fixed'
+    textarea.style.left = '-9999px'
+    document.body.appendChild(textarea)
+    textarea.select()
+    const copied = document.execCommand('copy')
+    document.body.removeChild(textarea)
+    if (copied) {
+      markCopied()
+    }
+  }
+  catch {
+    copyLabel.value = 'Copy Link'
+  }
+}
+
 async function onSubmit() {
+  if (status.value === 'loading') return
+
   formError.value = ''
 
   if (honeypot.value) {
@@ -311,48 +485,41 @@ async function onSubmit() {
   }
 
   const trimmed = email.value.trim()
-  if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-    formError.value = 'Please enter a valid email address.'
+  if (!trimmed) {
+    formError.value = 'Please enter your email address.'
+    status.value = 'error'
+    return
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+    formError.value = 'That email no look correct. Please check am again.'
+    status.value = 'error'
     return
   }
 
-  submitting.value = true
+  status.value = 'loading'
 
   try {
-    await joinWaitlist({
+    const result = await joinWaitlist({
       email: trimmed,
       consent: true,
       source: 'waitlist-section',
     })
+
+    if (result.code === WAITLIST_CODES.ALREADY_REGISTERED) {
+      status.value = 'duplicate'
+      return
+    }
+
     status.value = 'success'
     showConfetti.value = true
-    setTimeout(() => {
+    if (confettiTimer) clearTimeout(confettiTimer)
+    confettiTimer = setTimeout(() => {
       showConfetti.value = false
     }, 1600)
   }
   catch (error: unknown) {
-    const err = error as { statusCode?: number, data?: { statusMessage?: string, statusCode?: number } }
-    const message = String(err?.data?.statusMessage || '')
-    const statusCode = err?.statusCode || err?.data?.statusCode
-
-    if (/valid email/i.test(message)) {
-      formError.value = 'Please enter a valid email address.'
-    }
-    else if (/consent/i.test(message)) {
-      formError.value = message
-    }
-    else if (statusCode === 503 || /MONGODB_URI|DATABASE_URL|not configured/i.test(message)) {
-      formError.value = 'Waitlist is temporarily unavailable. Please try again later.'
-    }
-    else if (statusCode === 429) {
-      formError.value = 'Too many attempts. Please wait a moment and try again.'
-    }
-    else {
-      formError.value = 'Something went wrong. Please try again.'
-    }
-  }
-  finally {
-    submitting.value = false
+    formError.value = mapSubmitError(error)
+    status.value = 'error'
   }
 }
 
@@ -376,6 +543,8 @@ onBeforeUnmount(() => {
   if (import.meta.client) {
     window.removeEventListener('hashchange', onHashFocus)
   }
+  if (copyTimer) clearTimeout(copyTimer)
+  if (confettiTimer) clearTimeout(confettiTimer)
 })
 
 defineExpose({ focusEmailInput })
@@ -393,16 +562,64 @@ defineExpose({ focusEmailInput })
   }
 }
 
+@keyframes waitlist-check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .waitlist-confetti {
   animation-name: waitlist-confetti-fall;
   animation-timing-function: ease-out;
   animation-fill-mode: forwards;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .waitlist-confetti {
-    animation: none;
+.waitlist-check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: waitlist-check-draw 0.3s ease forwards;
+}
+
+.waitlist-error {
+  animation: waitlist-rise 0.25s ease;
+}
+
+.waitlist-state-enter-active,
+.waitlist-state-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.waitlist-state-enter-from,
+.waitlist-state-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@keyframes waitlist-rise {
+  from {
     opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waitlist-confetti,
+  .waitlist-check path,
+  .waitlist-error,
+  .waitlist-state-enter-active,
+  .waitlist-state-leave-active {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
   }
 }
 </style>
