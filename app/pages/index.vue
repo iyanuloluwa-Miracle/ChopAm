@@ -1,6 +1,7 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'ChopAm | Nigerian Meal Planner & Budget-Friendly Recipes',
+usePageSeo({
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
 })
 </script>
 

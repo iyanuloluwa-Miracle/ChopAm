@@ -1,25 +1,9 @@
 <script setup lang="ts">
-const DEFAULT_TITLE = 'ChopAm | Nigerian Meal Planner & Budget-Friendly Recipes'
-const SITE_NAME = 'ChopAm'
-
 useHead({
-  titleTemplate: (titleChunk) => {
-    if (!titleChunk || titleChunk === SITE_NAME) {
-      return DEFAULT_TITLE
-    }
-
-    // Preserve the homepage SEO title and any page title that already includes the brand.
-    if (
-      titleChunk === DEFAULT_TITLE
-      || titleChunk.startsWith(`${SITE_NAME} |`)
-      || titleChunk.endsWith(` | ${SITE_NAME}`)
-    ) {
-      return titleChunk
-    }
-
-    return `${titleChunk} | ${SITE_NAME}`
-  },
+  titleTemplate: (titleChunk) => formatPageTitle(titleChunk),
 })
+
+usePageSeo()
 </script>
 
 <template>
