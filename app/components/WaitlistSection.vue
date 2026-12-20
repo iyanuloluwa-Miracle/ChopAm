@@ -144,14 +144,15 @@
           <!-- Live counter -->
           <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <div class="flex -space-x-2" aria-hidden="true">
-              <span
+              <img
                 v-for="avatar in avatars"
-                :key="avatar.label"
-                class="flex size-9 items-center justify-center rounded-full border-2 border-white text-sm shadow-sm"
-                :class="avatar.bg"
+                :key="avatar.seed"
+                :src="avatar.src"
+                alt=""
+                width="48"
+                height="48"
+                class="size-12 rounded-full border-2 border-white bg-[#FFF1D6] object-cover shadow-sm"
               >
-                {{ avatar.emoji }}
-              </span>
             </div>
             <p class="max-w-full px-2 text-center text-sm font-semibold break-words text-ink sm:text-base" aria-live="polite">
               <span class="inline-block tabular-nums transition-all duration-300">{{ animatedCountLabel }}</span>
@@ -164,6 +165,36 @@
 </template>
 
 <script setup lang="ts">
+import { Avatar, Style } from '@dicebear/core'
+import avataaars from '@dicebear/styles/avataaars.json'
+
+const avatarStyle = new Style(avataaars)
+
+const avatars = [
+  { seed: 'chopam-ada', background: '#ffe0a3', skin: '#614335', hair: '#2c1b18', top: 'bob' },
+  { seed: 'chopam-tunde', background: '#fff1d6', skin: '#ae5d29', hair: '#2c1b18', top: 'shortWaved' },
+  { seed: 'chopam-chioma', background: '#ffe8d6', skin: '#614335', hair: '#2c1b18', top: 'fro' },
+  { seed: 'chopam-kemi', background: '#e8f8ef', skin: '#d08b5b', hair: '#4a312c', top: 'hijab' },
+].map(person => ({
+  seed: person.seed,
+  src: new Avatar(avatarStyle, {
+    seed: person.seed,
+    backgroundColor: [person.background],
+    skinColor: [person.skin],
+    hairColor: [person.hair],
+    topVariant: [person.top],
+    tags: ['mood:positive'],
+    eyebrowsVariant: ['default', 'defaultNatural', 'raisedExcited', 'raisedExcitedNatural', 'flatNatural'],
+    eyesVariant: ['happy', 'default', 'wink'],
+    mouthVariant: ['smile', 'twinkle', 'default'],
+    accessoriesVariant: ['round', 'prescription01', 'prescription02', 'wayfarers'],
+    accessoriesProbability: 25,
+    facialHairProbability: 0,
+    clothesGraphicProbability: 0,
+    borderRadius: 50,
+  }).toDataUri(),
+}))
+
 const {
   count,
   formatCount,
@@ -181,13 +212,6 @@ const status = ref<'idle' | 'success'>('idle')
 const emailInput = ref<HTMLInputElement | null>(null)
 const showConfetti = ref(false)
 const displayCount = ref(0)
-
-const avatars = [
-  { emoji: '🍲', bg: 'bg-[#FFE0A3]', label: 'pot' },
-  { emoji: '🍌', bg: 'bg-[#FFF1D6]', label: 'plantain' },
-  { emoji: '🌶️', bg: 'bg-[#FFE8D6]', label: 'pepper' },
-  { emoji: '🛒', bg: 'bg-[#E8F8EF]', label: 'basket' },
-]
 
 const confettiPieces = Array.from({ length: 18 }, (_, id) => ({
   id,
