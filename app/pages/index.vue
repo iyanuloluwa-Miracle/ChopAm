@@ -2,6 +2,8 @@
 usePageSeo({
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
+  socialTitle: SOCIAL_TITLE,
+  socialDescription: SOCIAL_DESCRIPTION,
 })
 </script>
 

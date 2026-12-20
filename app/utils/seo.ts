@@ -1,9 +1,17 @@
-export const SITE_URL = 'https://chopam.click'
+export const SITE_URL = 'https://www.chopam.click'
 export const SITE_NAME = 'ChopAm'
+export const SITE_LOCALE = 'en_NG'
 export const THEME_COLOR = '#ffa600'
 export const DEFAULT_TITLE = 'ChopAm | Nigerian Meal Planner & Budget-Friendly Recipes'
 export const DEFAULT_DESCRIPTION = 'Plan Nigerian meals around your weekly budget and household size. Create a personalised market list with ChopAm. Join the waitlist for early access.'
-export const OG_IMAGE = `${SITE_URL}/hero/chopam-hero-woman.jpg`
+export const SOCIAL_TITLE = 'Wetin I Go Chop This Week? | ChopAm'
+export const SOCIAL_DESCRIPTION = 'Plan your weekly meals, manage your food budget and generate your market list with ChopAm. Less stress, better food, smarter spending.'
+export const OG_IMAGE_PATH = '/images/chopam-og-preview.png'
+export const OG_IMAGE = `${SITE_URL}${OG_IMAGE_PATH}`
+export const OG_IMAGE_ALT = 'ChopAm meal planner preview with a woman holding jollof rice, chicken and plantain'
+export const OG_IMAGE_WIDTH = 1200
+export const OG_IMAGE_HEIGHT = 630
+export const OG_IMAGE_TYPE = 'image/png'
 
 export function formatPageTitle(titleChunk?: string | null) {
   if (!titleChunk || titleChunk === SITE_NAME) {

@@ -1,25 +1,47 @@
 interface PageSeoOptions {
   title?: string
   description?: string
+  socialTitle?: string
+  socialDescription?: string
+  image?: string
+  imageAlt?: string
 }
 
 export function usePageSeo(options: PageSeoOptions = {}) {
   const route = useRoute()
   const title = options.title ? formatPageTitle(options.title) : DEFAULT_TITLE
   const description = options.description ?? DEFAULT_DESCRIPTION
+  const socialTitle = options.socialTitle ?? SOCIAL_TITLE
+  const socialDescription = options.socialDescription ?? SOCIAL_DESCRIPTION
+  const image = options.image ?? OG_IMAGE
+  const imageAlt = options.imageAlt ?? OG_IMAGE_ALT
+  const url = () => canonicalUrl(route.path)
 
   useSeoMeta({
     title: options.title ?? DEFAULT_TITLE,
     description,
-    ogTitle: title,
-    ogDescription: description,
+    ogTitle: socialTitle,
+    ogDescription: socialDescription,
     ogType: 'website',
-    ogUrl: () => canonicalUrl(route.path),
+    ogUrl: url,
     ogSiteName: SITE_NAME,
-    ogImage: OG_IMAGE,
+    ogLocale: SITE_LOCALE,
+    ogImage: image,
+    ogImageSecureUrl: image,
+    ogImageType: OG_IMAGE_TYPE,
+    ogImageWidth: OG_IMAGE_WIDTH,
+    ogImageHeight: OG_IMAGE_HEIGHT,
+    ogImageAlt: imageAlt,
     twitterCard: 'summary_large_image',
-    twitterTitle: title,
-    twitterDescription: description,
-    twitterImage: OG_IMAGE,
+    twitterTitle: socialTitle,
+    twitterDescription: socialDescription,
+    twitterImage: image,
+    twitterImageAlt: imageAlt,
+  })
+
+  useHead({
+    link: [
+      { rel: 'canonical', href: url },
+    ],
   })
 }
