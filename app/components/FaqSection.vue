@@ -134,7 +134,7 @@
 <script setup lang="ts">
 import { faqs } from '../data/faqs'
 
-const openId = ref(faqs[0]?.id ?? null)
+const openId = ref<string | null>(null)
 const sectionRef = ref<HTMLElement | null>(null)
 const visible = ref(false)
 
