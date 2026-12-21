@@ -48,6 +48,7 @@
           <div class="hero-rise-delay-2 mt-6 sm:mt-6">
             <a
               href="#join-waitlist"
+              data-cta-location="hero"
               class="hero-cta group inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-8 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] sm:h-[56px] sm:px-10 sm:text-lg"
             >
               Join the waitlist

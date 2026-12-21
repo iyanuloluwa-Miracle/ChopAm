@@ -46,6 +46,7 @@
           <!-- CTA row: pinned to card bottom -->
           <NuxtLink
             :to="feature.href"
+            :data-cta-location="feature.href.includes('join-waitlist') ? 'features' : undefined"
             class="mt-auto pt-[18px] text-[1rem] font-bold leading-none text-brand transition-colors duration-200 hover:text-brand-deep sm:text-[1.125rem]"
           >
             Learn More

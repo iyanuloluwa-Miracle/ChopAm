@@ -91,6 +91,7 @@ export function useWaitlist() {
     email: string
     consent: boolean
     source?: string
+    website?: string
   }) {
     const data = await $fetch<WaitlistSuccessResponse>('/api/waitlist', {
       method: 'POST',
@@ -99,7 +100,7 @@ export function useWaitlist() {
         email: payload.email,
         consent: payload.consent,
         source: payload.source || 'landing_page',
-        website: '',
+        website: payload.website || '',
       },
     })
 

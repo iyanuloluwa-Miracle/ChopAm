@@ -29,6 +29,7 @@
           >
             <NuxtLink
               :to="item.to"
+              :data-cta-location="item.to.includes('join-waitlist') ? 'footer' : undefined"
               class="text-sm font-medium text-ink transition-colors hover:text-brand-deep"
             >
               {{ item.label }}
@@ -39,9 +40,18 @@
     </div>
 
     <div class="mx-auto mt-8 max-w-[1200px] border-t border-black/8 pt-5">
-      <p class="text-sm text-muted">
-        © {{ year }} ChopAm
-      </p>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-muted">
+          © {{ year }} ChopAm
+        </p>
+        <button
+          type="button"
+          class="self-start text-sm font-medium text-ink underline decoration-black/20 underline-offset-2 transition hover:text-brand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+          @click="openPreferences"
+        >
+          Cookie settings
+        </button>
+      </div>
     </div>
   </footer>
 </template>
@@ -56,4 +66,5 @@ const footerLinks = [
 ]
 
 const year = new Date().getFullYear()
+const { openPreferences } = useAnalytics()
 </script>

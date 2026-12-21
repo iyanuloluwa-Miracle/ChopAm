@@ -14,5 +14,6 @@ usePageSeo()
     </main>
     <AppFooter />
     <WaitlistChatWidget />
+    <CookieConsent />
   </div>
 </template>

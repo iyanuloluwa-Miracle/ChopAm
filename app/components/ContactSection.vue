@@ -55,6 +55,7 @@
               :target="link.external ? '_blank' : undefined"
               :rel="link.external ? 'noopener noreferrer' : undefined"
               class="inline-flex items-center gap-2 rounded-full border border-black/8 bg-white px-3.5 py-2 text-sm font-semibold text-ink transition hover:border-brand/40 hover:bg-[#FFF1D6]"
+              :data-contact-channel="link.channel"
             >
               <span
                 class="inline-flex size-8 items-center justify-center rounded-full bg-white text-brand shadow-sm ring-1 ring-brand/15"
@@ -357,7 +358,7 @@ const message = ref('')
 const website = ref('')
 
 const contactLinks = computed(() => {
-  const links: Array<{ label: string, href: string, icon: string, external?: boolean }> = []
+  const links: Array<{ label: string, href: string, icon: string, channel: string, external?: boolean }> = []
   const emailAddr = String(config.public.contactEmail || '').trim()
   const whatsapp = String(config.public.contactWhatsapp || '').trim()
   const instagram = String(config.public.contactInstagram || '').trim()
@@ -365,7 +366,7 @@ const contactLinks = computed(() => {
   const tiktok = String(config.public.contactTiktok || '').trim()
 
   if (emailAddr) {
-    links.push({ label: emailAddr, href: `mailto:${emailAddr}`, icon: '✉️' })
+    links.push({ label: emailAddr, href: `mailto:${emailAddr}`, icon: '✉️', channel: 'email' })
   }
   if (whatsapp) {
     const digits = whatsapp.replace(/[^\d]/g, '')
@@ -373,6 +374,7 @@ const contactLinks = computed(() => {
       label: 'WhatsApp',
       href: `https://wa.me/${digits}`,
       icon: '💬',
+      channel: 'whatsapp',
       external: true,
     })
   }
@@ -382,6 +384,7 @@ const contactLinks = computed(() => {
       label: 'Instagram',
       href: instagram.startsWith('http') ? instagram : `https://instagram.com/${handle}`,
       icon: '📸',
+      channel: 'instagram',
       external: true,
     })
   }
@@ -391,6 +394,7 @@ const contactLinks = computed(() => {
       label: 'X',
       href: twitter.startsWith('http') ? twitter : `https://x.com/${handle}`,
       icon: '𝕏',
+      channel: 'x',
       external: true,
     })
   }
@@ -400,6 +404,7 @@ const contactLinks = computed(() => {
       label: 'TikTok',
       href: tiktok.startsWith('http') ? tiktok : `https://www.tiktok.com/@${handle}`,
       icon: '🎵',
+      channel: 'tiktok',
       external: true,
     })
   }

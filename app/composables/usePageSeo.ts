@@ -37,6 +37,8 @@ export function usePageSeo(options: PageSeoOptions = {}) {
     twitterDescription: socialDescription,
     twitterImage: image,
     twitterImageAlt: imageAlt,
+    twitterImageWidth: OG_IMAGE_WIDTH,
+    twitterImageHeight: OG_IMAGE_HEIGHT,
   })
 
   useHead({

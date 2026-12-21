@@ -113,6 +113,7 @@
                     Simply click the
                     <a
                       href="#join-waitlist"
+                      data-cta-location="faq"
                       class="font-bold text-brand underline decoration-brand/40 underline-offset-2 transition hover:text-brand-deep"
                       @click.prevent="scrollToWaitlist"
                     >Join the waitlist</a>
@@ -137,9 +138,14 @@ import { faqs } from '../data/faqs'
 const openId = ref<string | null>(null)
 const sectionRef = ref<HTMLElement | null>(null)
 const visible = ref(false)
+const { track } = useAnalytics()
 
 function toggle(id: string) {
-  openId.value = openId.value === id ? null : id
+  const opening = openId.value !== id
+  openId.value = opening ? id : null
+  if (opening) {
+    track('faq_expand', { faq_id: id })
+  }
 }
 
 function scrollToWaitlist() {

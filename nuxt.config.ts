@@ -15,6 +15,8 @@ export default defineNuxtConfig({
       contactInstagram: '',
       contactTwitter: '',
       contactTiktok: '',
+      // GA4 measurement ID, e.g. G-XXXXXXXX. Leave blank until the property exists.
+      gaMeasurementId: '',
     },
   },
   app: {

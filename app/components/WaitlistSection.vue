@@ -58,31 +58,53 @@
               </div>
 
               <h3 class="font-display text-2xl font-extrabold text-ink sm:text-3xl">
-                You Don Enter! 🎉
+                You're on the list! 🎉
               </h3>
               <p class="mx-auto mt-3 max-w-md text-muted leading-relaxed">
-                Welcome to the ChopAm family! We'll let you know as soon as we're ready. Get ready to chop better and spend smarter.
+                Welcome to ChopAm! We'll keep you updated as we get closer to launch.
               </p>
               <p class="mt-4 text-sm font-semibold text-brand">
                 {{ successCountLine }}
               </p>
 
-              <div class="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+              <div class="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   :href="whatsappShareUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-base font-bold text-white shadow-[0_10px_24px_rgba(37,211,102,0.35)] transition hover:-translate-y-0.5 hover:brightness-105"
+                  class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-base font-bold text-white shadow-[0_10px_24px_rgba(37,211,102,0.35)] transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/50"
+                  data-share-channel="whatsapp"
                 >
                   Invite Your Friends
                 </a>
                 <button
                   type="button"
-                  class="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white px-6 text-base font-bold text-ink transition hover:border-brand/40 hover:bg-[#FFF1D6]"
+                  class="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white px-6 text-base font-bold text-ink transition hover:border-brand/40 hover:bg-[#FFF1D6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                  data-share-channel="copy_link"
                   @click="copyShareLink"
                 >
                   {{ copyLabel }}
                 </button>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-semibold">
+                <a
+                  :href="linkedinShareUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-ink underline decoration-black/20 underline-offset-2 transition hover:text-brand-deep"
+                  data-share-channel="linkedin"
+                >
+                  Share on LinkedIn
+                </a>
+                <a
+                  :href="xShareUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-ink underline decoration-black/20 underline-offset-2 transition hover:text-brand-deep"
+                  data-share-channel="x"
+                >
+                  Share on X
+                </a>
               </div>
             </div>
 
@@ -98,14 +120,14 @@
                 😄
               </div>
               <h3 class="font-display text-2xl font-extrabold text-ink sm:text-3xl">
-                You don join already! 😄
+                You're already on the list! 😊
               </h3>
               <p class="mx-auto mt-3 max-w-md text-muted leading-relaxed">
-                Your spot is already secured. We'll let you know as soon as ChopAm is ready.
+                We can't wait to have you on board.
               </p>
               <button
                 type="button"
-                class="mt-6 inline-flex h-12 items-center justify-center rounded-full border border-brand/30 bg-white px-6 text-base font-bold text-ink transition hover:bg-[#FFF1D6]"
+                class="mt-6 inline-flex h-12 items-center justify-center rounded-full border border-brand/30 bg-white px-6 text-base font-bold text-ink transition hover:bg-[#FFF1D6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
                 @click="resetToIdle"
               >
                 Use another email
@@ -154,7 +176,7 @@
 
                 <button
                   type="submit"
-                  class="hero-cta group inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-7 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] disabled:pointer-events-none disabled:opacity-70 md:w-auto md:min-w-[13.5rem]"
+                  class="hero-cta group inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#f08c00] px-7 text-base font-bold text-white shadow-[0_12px_28px_rgba(255,166,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_34px_rgba(255,166,0,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:pointer-events-none disabled:opacity-70 md:w-auto md:min-w-[14.5rem]"
                   :disabled="status === 'loading'"
                 >
                   <span
@@ -163,7 +185,7 @@
                     aria-hidden="true"
                   />
                   <template v-if="status === 'loading'">
-                    Adding you...
+                    Joining waitlist...
                   </template>
                   <template v-else>
                     Join the waitlist
@@ -230,6 +252,8 @@
 import { Avatar, Style } from '@dicebear/core'
 import avataaars from '@dicebear/styles/avataaars.json'
 import { WAITLIST_CODES } from '../../shared/waitlist'
+
+const { track } = useAnalytics()
 
 type WaitlistStatus =
   | 'idle'
@@ -300,6 +324,15 @@ const shareUrl = SITE_URL
 const whatsappShareUrl = computed(() => {
   const text = `I just joined the ChopAm waitlist! 🍲\n\nNo more wondering wetin to cook every week.\n\nPlan your meals, manage your food budget and get your market list in one place.\n\nJoin me here:\n${shareUrl}`
   return `https://wa.me/?text=${encodeURIComponent(text)}`
+})
+
+const linkedinShareUrl = computed(() => {
+  return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`
+})
+
+const xShareUrl = computed(() => {
+  const text = 'Join me on the ChopAm waitlist. Never stress about what to eat again.'
+  return `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`
 })
 
 const describedBy = computed(() => {
@@ -423,16 +456,7 @@ function mapSubmitError(error: unknown) {
   if (code === WAITLIST_CODES.INVALID_EMAIL || /valid email/i.test(message)) {
     return 'That email no look correct. Please check am again.'
   }
-  if (code === WAITLIST_CODES.RATE_LIMITED || statusCode === 429) {
-    return 'Easy there! Please wait a moment before trying again.'
-  }
-  if (payload.name === 'TimeoutError' || /timeout|aborted/i.test(message)) {
-    return 'That took longer than expected. Please try again.'
-  }
-  if (!statusCode || /network|fetch|offline/i.test(message)) {
-    return 'Looks like your connection dropped. Please try again.'
-  }
-  return 'Something went wrong on our end. Please try again shortly.'
+  return 'Something went wrong. Please try again.'
 }
 
 async function copyShareLink() {
@@ -479,38 +503,51 @@ async function onSubmit() {
 
   formError.value = ''
 
-  if (honeypot.value) {
-    status.value = 'success'
-    return
-  }
-
   const trimmed = email.value.trim()
   if (!trimmed) {
     formError.value = 'Please enter your email address.'
     status.value = 'error'
+    track('waitlist_signup_error', { reason: 'empty_email' })
     return
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
     formError.value = 'That email no look correct. Please check am again.'
     status.value = 'error'
+    track('waitlist_signup_error', { reason: 'invalid_email' })
     return
   }
 
   status.value = 'loading'
+  track('waitlist_submit', { form: 'waitlist' })
 
   try {
     const result = await joinWaitlist({
       email: trimmed,
       consent: true,
       source: 'waitlist-section',
+      website: honeypot.value,
     })
+
+    if (honeypot.value) {
+      status.value = 'success'
+      return
+    }
 
     if (result.code === WAITLIST_CODES.ALREADY_REGISTERED) {
       status.value = 'duplicate'
+      track('waitlist_duplicate', { form: 'waitlist' })
+      return
+    }
+
+    if (result.code !== WAITLIST_CODES.JOINED) {
+      formError.value = 'Something went wrong. Please try again.'
+      status.value = 'error'
+      track('waitlist_signup_error', { reason: 'unexpected_response' })
       return
     }
 
     status.value = 'success'
+    track('waitlist_signup_success', { form: 'waitlist' })
     showConfetti.value = true
     if (confettiTimer) clearTimeout(confettiTimer)
     confettiTimer = setTimeout(() => {
@@ -518,8 +555,12 @@ async function onSubmit() {
     }, 1600)
   }
   catch (error: unknown) {
+    const payload = readErrorPayload(error)
     formError.value = mapSubmitError(error)
     status.value = 'error'
+    track('waitlist_signup_error', {
+      reason: String(payload.code || payload.statusCode || 'request_failed'),
+    })
   }
 }
 

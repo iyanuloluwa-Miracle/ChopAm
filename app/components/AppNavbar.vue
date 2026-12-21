@@ -34,6 +34,7 @@
           <div class="relative z-10 flex shrink-0 items-center gap-1">
             <NuxtLink
               to="/#join-waitlist"
+              data-cta-location="navbar"
               class="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-brand px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-deep hover:text-white sm:px-3.5"
               @click="closeMenu"
             >
@@ -96,6 +97,7 @@
           </NuxtLink>
           <NuxtLink
             to="/#join-waitlist"
+            data-cta-location="navbar_mobile"
             class="mt-1 block rounded-2xl bg-brand px-4 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-brand-deep"
             @click="closeMenu"
           >
