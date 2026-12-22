@@ -257,14 +257,20 @@ const heroAssets = {
 
 type ImageStatus = 'loading' | 'loaded' | 'error'
 
-const { count, formatCount, fetchCount, hasFetched } = useWaitlist()
+const { count, formatCount, fetchCount, hasFetched, countError } = useWaitlist()
 
 const heroSocialProof = computed(() => {
-  if (!hasFetched.value || count.value <= 0) {
+  if (countError.value && count.value <= 0) {
+    return 'Join the waitlist for early access.'
+  }
+  if (!hasFetched.value) {
+    return 'Join the waitlist for early access.'
+  }
+  if (count.value <= 0) {
     return 'Be among the first to try ChopAm.'
   }
   if (count.value === 1) {
-    return '🎉 Join 1 other waiting for ChopAm!'
+    return '🎉 1 person is waiting for ChopAm!'
   }
   return `🎉 Join ${formatCount(count.value)} others waiting for ChopAm!`
 })

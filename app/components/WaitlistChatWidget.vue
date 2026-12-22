@@ -74,7 +74,7 @@
 </template>
 
 <script setup lang="ts">
-const { count, formatCount, fetchCount, hasFetched, startPolling } = useWaitlist()
+const { count, formatCount, fetchCount, hasFetched, countError, startPolling } = useWaitlist()
 
 const { bannerOpen } = useAnalytics()
 const visible = ref(false)
@@ -97,7 +97,13 @@ function updateWaitlistInView() {
 }
 
 const bubbleCountLine = computed(() => {
-  if (!hasFetched.value || count.value === 0) {
+  if (countError.value && count.value === 0) {
+    return 'Join the waitlist!'
+  }
+  if (!hasFetched.value) {
+    return 'Join the waitlist!'
+  }
+  if (count.value === 0) {
     return 'Be first to join!'
   }
   if (count.value === 1) {

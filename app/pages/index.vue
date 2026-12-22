@@ -5,6 +5,13 @@ usePageSeo({
   socialTitle: SOCIAL_TITLE,
   socialDescription: SOCIAL_DESCRIPTION,
 })
+
+const { fetchCount, startPolling } = useWaitlist()
+await fetchCount()
+
+onMounted(() => {
+  startPolling()
+})
 </script>
 
 <template>

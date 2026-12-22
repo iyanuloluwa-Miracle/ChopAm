@@ -296,7 +296,10 @@ const {
   joinWaitlist,
   startPolling,
   hasFetched,
+  countError,
 } = useWaitlist()
+
+await fetchCount()
 
 const email = ref('')
 const honeypot = ref('')
@@ -304,7 +307,7 @@ const formError = ref('')
 const status = ref<WaitlistStatus>('idle')
 const emailInput = ref<HTMLInputElement | null>(null)
 const showConfetti = ref(false)
-const displayCount = ref(0)
+const displayCount = ref(count.value)
 const copyLabel = ref('Copy Link')
 let copyTimer: ReturnType<typeof setTimeout> | null = null
 let confettiTimer: ReturnType<typeof setTimeout> | null = null
@@ -345,14 +348,17 @@ const successCountLine = computed(() => {
     return 'You\'re now part of the ChopAm waitlist!'
   }
   if (count.value === 1) {
-    return 'You\'re now part of 1 person waiting for ChopAm!'
+    return 'You\'re the first person on the ChopAm waitlist!'
   }
   return `You're now part of ${formatCount(count.value)} people waiting for ChopAm!`
 })
 
 const animatedCountLabel = computed(() => {
+  if (countError.value && displayCount.value === 0) {
+    return 'Join the ChopAm waitlist! 💛'
+  }
   if (!hasFetched.value && displayCount.value === 0) {
-    return 'Be the first to join the ChopAm family! 💛'
+    return 'Join the ChopAm waitlist! 💛'
   }
   if (displayCount.value === 0) {
     return 'Be the first to join the ChopAm family! 💛'
@@ -376,7 +382,7 @@ function animateCount(from: number, to: number) {
   const reduceMotion = import.meta.client
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  if (reduceMotion) {
+  if (!import.meta.client || reduceMotion) {
     displayCount.value = to
     return
   }
@@ -455,6 +461,9 @@ function mapSubmitError(error: unknown) {
   }
   if (code === WAITLIST_CODES.INVALID_EMAIL || /valid email/i.test(message)) {
     return 'That email no look correct. Please check am again.'
+  }
+  if (code === WAITLIST_CODES.RATE_LIMITED || statusCode === 429) {
+    return 'Easy there! Please wait a moment before trying again.'
   }
   return 'Something went wrong. Please try again.'
 }
